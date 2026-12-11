@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-label="JSB-MotorbikeShop Clean Architecture Diagram">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f4e8c"/>
+    </marker>
+    <style>
+      .t { font-family: Inter, system-ui, -apple-system, sans-serif; }
+      .m { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="920" height="520" rx="14" fill="#f7f5f0"/>
+  <text x="36" y="42" class="t" font-size="18" font-weight="700" fill="#1c1d21">JSB-MotorbikeShop — Clean Architecture &amp; Dependency Flow</text>
+  <text x="36" y="64" class="m" font-size="12" fill="#5d6068">Infrastructure → Adapters → Business (Use Cases) → Domain  |  Spring Boot 3.5 · Java 17 · SQL Server</text>
+
+  <!-- Layer 1: Infrastructure -->
+  <rect x="36" y="92" width="192" height="330" rx="12" fill="#ffffff" stroke="#d4d0c7" stroke-width="1.5"/>
+  <rect x="36" y="92" width="192" height="40" rx="12" fill="#2c3e50"/>
+  <rect x="36" y="120" width="192" height="12" fill="#2c3e50"/>
+  <text x="132" y="117" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#ffffff">1. Infrastructure</text>
+  <text x="52" y="158" class="t" font-size="12" font-weight="600" fill="#1c1d21">Frameworks &amp; Drivers</text>
+  <text x="52" y="182" class="m" font-size="11" fill="#5d6068">• Spring Boot / MVC</text>
+  <text x="52" y="202" class="m" font-size="11" fill="#5d6068">• Spring Security &amp; CORS</text>
+  <text x="52" y="222" class="m" font-size="11" fill="#5d6068">• Spring Data JPA</text>
+  <text x="52" y="242" class="m" font-size="11" fill="#5d6068">• 8 JPA Entities</text>
+  <text x="52" y="262" class="m" font-size="11" fill="#5d6068">• 6 JPA Repositories</text>
+  <text x="52" y="282" class="m" font-size="11" fill="#5d6068">• Apache POI (Excel)</text>
+  <text x="52" y="302" class="m" font-size="11" fill="#5d6068">• MS SQL Server</text>
+  <rect x="50" y="346" width="164" height="58" rx="8" fill="#f3f1ec"/>
+  <text x="132" y="368" text-anchor="middle" class="m" font-size="10.5" fill="#5d6068">DI Wiring (Config)</text>
+  <text x="132" y="388" text-anchor="middle" class="t" font-size="11" font-weight="600" fill="#1f4e8c">20 files · 2,282 LOC</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="228" y1="255" x2="258" y2="255" stroke="#1f4e8c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Layer 2: Adapters -->
+  <rect x="262" y="92" width="192" height="330" rx="12" fill="#ffffff" stroke="#d4d0c7" stroke-width="1.5"/>
+  <rect x="262" y="92" width="192" height="40" rx="12" fill="#1f4e8c"/>
+  <rect x="262" y="120" width="192" height="12" fill="#1f4e8c"/>
+  <text x="358" y="117" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#ffffff">2. Interface Adapters</text>
+  <text x="278" y="158" class="t" font-size="12" font-weight="600" fill="#1c1d21">Controllers &amp; Presenters</text>
+  <text x="278" y="182" class="m" font-size="11" fill="#5d6068">• 12 REST/Web Controllers</text>
+  <text x="278" y="202" class="m" font-size="11" fill="#5d6068">• 51 Endpoints (39 API)</text>
+  <text x="278" y="222" class="m" font-size="11" fill="#5d6068">• 40 Presenters</text>
+  <text x="278" y="242" class="m" font-size="11" fill="#5d6068">• 40 ViewModels</text>
+  <text x="278" y="262" class="m" font-size="11" fill="#5d6068">• 6 Repository Adapters</text>
+  <text x="278" y="282" class="m" font-size="11" fill="#5d6068">• Static HTML/CSS/JS</text>
+  <rect x="276" y="346" width="164" height="58" rx="8" fill="#e6eef8"/>
+  <text x="358" y="368" text-anchor="middle" class="m" font-size="10.5" fill="#1f4e8c">Adapter + Presenter</text>
+  <text x="358" y="388" text-anchor="middle" class="t" font-size="11" font-weight="600" fill="#1f4e8c">120 files · 7,138 LOC</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="454" y1="255" x2="484" y2="255" stroke="#1f4e8c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Layer 3: Business -->
+  <rect x="488" y="92" width="198" height="330" rx="12" fill="#ffffff" stroke="#d4d0c7" stroke-width="1.5"/>
+  <rect x="488" y="92" width="198" height="40" rx="12" fill="#b4532a"/>
+  <rect x="488" y="120" width="198" height="12" fill="#b4532a"/>
+  <text x="587" y="117" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#ffffff">3. Business Rules</text>
+  <text x="504" y="158" class="t" font-size="12" font-weight="600" fill="#1c1d21">Use Case Interactors</text>
+  <text x="504" y="182" class="m" font-size="11" fill="#5d6068">• 90 Use Case Controls</text>
+  <text x="504" y="202" class="m" font-size="11" fill="#5d6068">• 85 Input Boundaries</text>
+  <text x="504" y="222" class="m" font-size="11" fill="#5d6068">• 91 Output Boundaries</text>
+  <text x="504" y="242" class="m" font-size="11" fill="#5d6068">• 195 Business DTOs</text>
+  <text x="504" y="262" class="m" font-size="11" fill="#5d6068">• 11 Repository Ports</text>
+  <text x="504" y="282" class="m" font-size="11" fill="#5d6068">• Sub-flow Composition</text>
+  <rect x="502" y="346" width="170" height="58" rx="8" fill="#fbeee7"/>
+  <text x="587" y="368" text-anchor="middle" class="m" font-size="10.5" fill="#b4532a">Ports &amp; Use Cases</text>
+  <text x="587" y="388" text-anchor="middle" class="t" font-size="11" font-weight="600" fill="#b4532a">480 files · 19,406 LOC</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="686" y1="255" x2="716" y2="255" stroke="#1f4e8c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Layer 4: Domain -->
+  <rect x="720" y="92" width="164" height="330" rx="12" fill="#ffffff" stroke="#1f4e8c" stroke-width="2"/>
+  <rect x="720" y="92" width="164" height="40" rx="12" fill="#1b6b46"/>
+  <rect x="720" y="120" width="164" height="12" fill="#1b6b46"/>
+  <text x="802" y="117" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#ffffff">4. Core Domain</text>
+  <text x="734" y="158" class="t" font-size="12" font-weight="600" fill="#1c1d21">Framework-Free</text>
+  <text x="734" y="182" class="m" font-size="11" fill="#5d6068">• 13 Domain Entities</text>
+  <text x="734" y="202" class="m" font-size="11" fill="#5d6068">• 3 Domain Exceptions</text>
+  <text x="734" y="222" class="m" font-size="11" fill="#5d6068">• Invariants &amp; Rules</text>
+  <text x="734" y="242" class="m" font-size="11" fill="#5d6068">• Zero Spring imports</text>
+  <rect x="734" y="346" width="136" height="58" rx="8" fill="#e7f4ee"/>
+  <text x="802" y="368" text-anchor="middle" class="m" font-size="10.5" fill="#1b6b46">Pure Java Core</text>
+  <text x="802" y="388" text-anchor="middle" class="t" font-size="11" font-weight="600" fill="#1b6b46">16 files · 1,512 LOC</text>
+
+  <!-- Bottom test & verification strip -->
+  <rect x="36" y="444" width="848" height="48" rx="10" fill="#ffffff" stroke="#e4e1da"/>
+  <text x="56" y="473" class="m" font-size="12" fill="#1c1d21"><tspan font-weight="700" fill="#1b6b46">JUnit 5 Suite:</tspan> 71 test classes · 393 @Test cases (67 use-case suites + 4 domain suites) · Auth, Catalog, Cart, Orders, Admin</text>
+</svg>

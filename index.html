@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuan-Phuong Nguyen-Quang — Software Engineer &amp; Research Assistant</title>
+  <meta name="description" content="Portfolio of Tuan-Phuong Nguyen-Quang (Nguyễn Quang Tuấn Phương) — Software Engineer specializing in AI, Multi-Agent Systems, Clean Architecture, and Research Assistant at SCCE Research Group (TDTU).">
+  <meta name="author" content="Tuan-Phuong Nguyen-Quang">
+  <meta property="og:title" content="Tuan-Phuong Nguyen-Quang — Software Engineer: AI, Multi-Agent Systems">
+  <meta property="og:description" content="Academic research, software engineering projects, and photography by Tuan-Phuong Nguyen-Quang.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hayamij.github.io/">
+  <meta property="og:image" content="https://hayamij.github.io/assets/img/avatar.webp">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <script>
+    (() => {
+      const h = document.documentElement;
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') h.dataset.theme = t;
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) h.dataset.theme = 'dark';
+        const l = localStorage.getItem('lang');
+        if (l === 'vi' || l === 'en') { h.dataset.lang = l; h.lang = l; }
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="#about">
+        <span class="brand-mark" aria-hidden="true">TP</span>
+        <span class="en">Tuan-Phuong</span>
+        <span class="vi">Tuấn Phương</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about"><span class="en">About</span><span class="vi">Giới thiệu</span></a></li>
+        <li><a href="#research"><span class="en">Research</span><span class="vi">Nghiên cứu</span></a></li>
+        <li><a href="#experience"><span class="en">Timeline</span><span class="vi">Hành trình</span></a></li>
+        <li><a href="#projects"><span class="en">Projects</span><span class="vi">Dự án</span></a></li>
+        <li><a href="#skills"><span class="en">Skills</span><span class="vi">Kỹ năng</span></a></li>
+        <li><a href="#photography"><span class="en">Photography</span><span class="vi">Nhiếp ảnh</span></a></li>
+        <li><a href="#contact"><span class="en">Contact</span><span class="vi">Liên hệ</span></a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <button class="icon-btn lang-toggle" id="lang-toggle" type="button" aria-label="Switch language (English / Vietnamese)">
+          <span class="l-en">EN</span><span aria-hidden="true">/</span><span class="l-vi">VI</span>
+        </button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO / ABOUT ===================== -->
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="en">Portfolio &amp; Academic Profile</span>
+            <span class="vi">Hồ sơ Học thuật &amp; Kỹ thuật</span>
+          </div>
+
+          <h1>
+            <span class="en">Tuan&#8209;Phuong Nguyen&#8209;Quang</span>
+            <span class="vi">Nguyễn Quang Tuấn Phương</span>
+          </h1>
+          <div class="alt-name">
+            <span class="en">Nguyễn Quang Tuấn Phương · @hayamij</span>
+            <span class="vi">Tuan-Phuong Nguyen-Quang · @hayamij</span>
+          </div>
+
+          <p class="tagline">
+            Software Engineer: <b>AI, Multi-Agent Systems</b>
+          </p>
+
+          <p class="bio en">
+            I am a Software Engineering undergraduate at Gia Dinh University and a Research Assistant at the Smart Computing in Civil Engineering (SCCE) Research Group, Ton Duc Thang University. My work sits at the intersection of clean software architecture, knowledge-guided multi-agent orchestration, and deterministic verification for scientific and engineering workflows. Outside code and research, I maintain production web infrastructure and shoot portrait and event photography in Ho Chi Minh City.
+          </p>
+          <p class="bio vi">
+            Mình là sinh viên ngành Kỹ thuật Phần mềm tại Đại học Gia Định và là Trợ lý Nghiên cứu tại Nhóm nghiên cứu Tính toán Thông minh trong Kỹ thuật Xây dựng (SCCE), Đại học Tôn Đức Thắng. Mình tập trung vào kiến trúc phần mềm sạch (Clean Architecture), hệ thống đa tác tử (Multi-Agent Systems) có hướng dẫn tri thức và quy trình kiểm chứng tất định cho bài toán kỹ thuật. Ngoài lập trình và nghiên cứu, mình phụ trách vận hành kỹ thuật website và chụp ảnh chân dung, sự kiện tại TP. Hồ Chí Minh.
+          </p>
+
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="en">Ho Chi Minh City, Vietnam</span>
+              <span class="vi">TP. Hồ Chí Minh, Việt Nam</span>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span class="en">B.Eng. Software Engineering · GPA 3.6/4.0</span>
+              <span class="vi">Kỹ thuật Phần mềm (GDU) · GPA 3.6/4.0</span>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
+              <span class="en">Research Assistant · SCCE Lab (TDTU)</span>
+              <span class="vi">Trợ lý Nghiên cứu · SCCE Lab (TDTU)</span>
+            </span>
+          </div>
+
+          <div class="links">
+            <a class="pill primary" href="mailto:phuongtuan.dev@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Email</span>
+            </a>
+            <a class="pill" href="https://github.com/hayamij" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a class="pill" href="https://scholar.google.com/citations?user=-PYuAnkAAAAJ" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+              <span>Scholar</span>
+            </a>
+            <a class="pill" href="https://orcid.org/0009-0003-0139-4929" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.6 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM7.6 10h1.6v7H7.6v-7zm3.4 0h3.3c2.4 0 4.1 1.5 4.1 3.5S16.7 17 14.3 17H11v-7zm1.6 1.4v4.2h1.6c1.6 0 2.5-.8 2.5-2.1s-.9-2.1-2.5-2.1h-1.6z"/></svg>
+              <span>ORCID</span>
+            </a>
+            <a class="pill" href="https://www.researchgate.net/profile/Tuan-Phuong-Nguyen-Quang" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16V8h4a2.5 2.5 0 0 1 0 5H8m4 0 3.5 3"/></svg>
+              <span>ResearchGate</span>
+            </a>
+            <a class="pill" href="https://www.behance.net/phuongtwan" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span>Behance</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="portrait">
+          <img src="assets/img/avatar.webp" alt="Portrait of Tuan-Phuong Nguyen-Quang" fetchpriority="high">
+          <div class="badge">
+            <b class="en">Ocean Engineering (2027)</b>
+            <b class="vi">Ocean Engineering (2027)</b>
+            <span class="en">Published · Co-author · Elsevier</span>
+            <span class="vi">Đã xuất bản · Đồng tác giả · Elsevier</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEARCH & PUBLICATIONS ===================== -->
+    <section class="block reveal" id="research">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span class="num">01</span>
+            <span class="en">Research &amp; Publications</span>
+            <span class="vi">Nghiên cứu &amp; Công bố Khoa học</span>
+          </h2>
+          <p class="en">Peer-reviewed work bridging computational mechanics with knowledge-guided multi-agent automation.</p>
+          <p class="vi">Nghiên cứu kết hợp cơ học tính toán với hệ thống đa tác tử có hướng dẫn tri thức.</p>
+        </div>
+
+        <article class="paper">
+          <div class="paper-top">
+            <div>
+              <div class="tag-row">
+                <span class="tag ok"><span class="en">Published · Journal Article</span><span class="vi">Đã xuất bản · Bài báo Khoa học</span></span>
+                <span class="tag">Ocean Engineering</span>
+                <span class="tag">3D FELA &amp; MAS</span>
+              </div>
+
+              <h3>Three-dimensional pullout analysis of inclined rectangular plate anchors in two-layered soil with knowledge-guided multi-agent automation</h3>
+
+              <p class="authors">
+                Hung-Thinh Pham-Tran,
+                <span class="me">Tuan-Phuong Nguyen-Quang</span>,
+                Hung La,
+                Tan Nguyen*
+              </p>
+              <p class="venue">
+                Ocean Engineering, Vol. 373, Article 129666 (2027) · Elsevier
+              </p>
+
+              <p class="summary en">
+                This paper investigates the three-dimensional pullout capacity and failure mechanisms of inclined rectangular offshore plate anchors embedded in two-layered sand using finite element limit analysis (OPTUM GX), complemented by a knowledge-guided multi-agent system (MAS) that automates model construction, validation, solver execution, and result auditing.
+              </p>
+              <p class="summary vi">
+                Bài báo nghiên cứu sức chịu nhổ ba chiều và cơ chế phá hoại của neo tấm chữ nhật đặt nghiêng trong nền cát hai lớp bằng phân tích giới hạn phần tử hữu hạn 3D (OPTUM GX), kết hợp với hệ thống đa tác tử (MAS) có hướng dẫn tri thức để tự động hóa việc lập mô hình, kiểm tra hợp lệ, chạy bộ giải và kiểm toán kết quả.
+              </p>
+
+              <ul class="keypoints">
+                <li class="en"><b>Primary mechanics study:</b> Evaluates coupled effects of anchor aspect ratio, inclination, soil-layer ordering, interface depth, and hydrostatic submergence using Mixed, Upper-Bound, and Lower-Bound 3D FELA.</li>
+                <li class="vi"><b>Đóng góp cơ học chính:</b> Đánh giá tương tác giữa tỷ lệ hình học neo, góc nghiêng, thứ tự lớp đất, độ sâu mặt phân cách và trạng thái ngập nước bằng FELA 3D (Mixed, Upper-Bound, Lower-Bound).</li>
+                <li class="en"><b>Knowledge-guided MAS automation:</b> Separates LLM semantic planning and graph-retrieved engineering rules from deterministic model validation, isolated candidate synthesis, direct OPTUM GX execution, and post-run auditing—ensuring traceability without letting LLMs replace numerical computation.</li>
+                <li class="vi"><b>Tự động hóa MAS hướng dẫn tri thức:</b> Tách biệt bước lập kế hoạch ngữ nghĩa bằng LLM + tri thức đồ thị khỏi kiểm chứng tất định, chạy trực tiếp OPTUM GX và kiểm toán hậu xử lý — đảm bảo tính truy xuất và không để AI thay thế tính toán số.</li>
+              </ul>
+
+              <div class="links">
+                <a class="pill primary" href="https://doi.org/10.1016/j.oceaneng.2026.129666" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  <span>DOI: 10.1016/j.oceaneng.2026.129666</span>
+                </a>
+                <button class="pill" id="bib-toggle" type="button" aria-expanded="false" aria-controls="cite-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                  <span class="en">Cite (BibTeX)</span>
+                  <span class="vi">Trích dẫn (BibTeX)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Workflow Diagram (SVG) -->
+            <div class="pipeline">
+              <svg viewBox="0 0 460 350" role="img" aria-label="Knowledge-guided MAS to OPTUM GX workflow">
+                <defs>
+                  <marker id="warr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+                  </marker>
+                </defs>
+                <g style="color: var(--accent)">
+                  <!-- Step 1: Request + KG -->
+                  <rect x="14" y="10" width="205" height="58" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.4"/>
+                  <text x="28" y="33" font-size="11.5" font-weight="700" fill="var(--text)" font-family="Inter, sans-serif">1. Planner (LLM)</text>
+                  <text x="28" y="51" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Natural-language → spec</text>
+
+                  <rect x="248" y="10" width="198" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <text x="262" y="33" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="Inter, sans-serif">Knowledge Graph</text>
+                  <text x="262" y="51" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Domain rules &amp; dependencies</text>
+
+                  <line x1="219" y1="39" x2="246" y2="39" stroke="currentColor" stroke-width="1.5" marker-start="url(#warr)" marker-end="url(#warr)"/>
+
+                  <!-- Step 2: Builder -->
+                  <line x1="116" y1="68" x2="116" y2="96" stroke="currentColor" stroke-width="1.5" marker-end="url(#warr)"/>
+                  <rect x="14" y="98" width="432" height="52" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.4"/>
+                  <text x="28" y="120" font-size="11.5" font-weight="700" fill="var(--text)" font-family="Inter, sans-serif">2. Builder Agent</text>
+                  <text x="28" y="137" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Synthesizes isolated candidate model script from approved parameter changes</text>
+
+                  <!-- Step 3: Validator -->
+                  <line x1="230" y1="150" x2="230" y2="176" stroke="currentColor" stroke-width="1.5" marker-end="url(#warr)"/>
+                  <rect x="14" y="178" width="432" height="52" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+                  <text x="28" y="200" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="Inter, sans-serif">3. Deterministic Validator</text>
+                  <text x="28" y="217" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Checks geometry, ranges, AST integrity &amp; boundary rules</text>
+
+                  <!-- Step 4: OPTUM GX -->
+                  <line x1="230" y1="230" x2="230" y2="256" stroke="currentColor" stroke-width="1.5" marker-end="url(#warr)"/>
+                  <rect x="14" y="258" width="205" height="68" rx="10" fill="var(--text)"/>
+                  <text x="28" y="283" font-size="11.5" font-weight="700" fill="var(--bg)" font-family="Inter, sans-serif">4. OPTUM GX 3D FELA</text>
+                  <text x="28" y="301" font-size="10.5" fill="var(--bg)" opacity="0.8" font-family="Inter, sans-serif">Mixed, UB &amp; LB stages</text>
+                  <text x="28" y="316" font-size="10" fill="var(--bg)" opacity="0.65" font-family="JetBrains Mono, monospace">Controlled solver run</text>
+
+                  <!-- Step 5: Auditor -->
+                  <line x1="219" y1="292" x2="246" y2="292" stroke="currentColor" stroke-width="1.5" marker-end="url(#warr)"/>
+                  <rect x="248" y="258" width="198" height="68" rx="10" fill="var(--surface)" stroke="#2e8b57" stroke-width="1.6"/>
+                  <text x="262" y="283" font-size="11.5" font-weight="700" fill="#2e8b57" font-family="Inter, sans-serif">5. Auditor &amp; Report</text>
+                  <text x="262" y="301" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Reconciles inputs, logs &amp;</text>
+                  <text x="262" y="316" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">numerical evidence</text>
+                </g>
+              </svg>
+              <p class="cap en">Conceptual overview of the hybrid LLM–deterministic workflow connecting natural-language requests to verified OPTUM GX runs.</p>
+              <p class="cap vi">Sơ đồ tổng quan luồng xử lý lai giữa LLM và kiểm chứng tất định kết nối yêu cầu ngôn ngữ tự nhiên với bộ giải OPTUM GX.</p>
+            </div>
+          </div>
+
+          <div class="cite-box" id="cite-box">
+            <button class="icon-btn" id="copy-bib" type="button">
+              <span class="en">Copy</span><span class="vi">Sao chép</span>
+            </button>
+<code>@article{phamtran2027anchors,
+  title   = {Three-dimensional pullout analysis of inclined rectangular plate anchors in two-layered soil with knowledge-guided multi-agent automation},
+  author  = {Pham-Tran, Hung-Thinh and Nguyen-Quang, Tuan-Phuong and La, Hung and Nguyen, Tan},
+  journal = {Ocean Engineering},
+  volume  = {373},
+  pages   = {129666},
+  year    = {2027},
+  doi     = {10.1016/j.oceaneng.2026.129666}
+}</code>
+          </div>
+
+          <!-- Extracted paper figures -->
+          <div class="fig-grid">
+            <figure class="fig" data-gallery="research" data-en="Fig. 1 — Inclined rectangular plate anchors in a two-layered sand seabed and offshore mooring applications." data-vi="Hình 1 — Mô hình hình học neo tấm chữ nhật đặt nghiêng trong nền cát hai lớp và ứng dụng neo ngoài khơi.">
+              <img src="assets/img/research/fig1-geometry.webp" alt="Problem geometry and offshore anchor applications" loading="lazy">
+              <figcaption>
+                <span class="en"><b>Fig. 1</b> · Problem geometry &amp; offshore context</span>
+                <span class="vi"><b>Hình 1</b> · Hình học bài toán &amp; ứng dụng ngoài khơi</span>
+              </figcaption>
+            </figure>
+
+            <figure class="fig" data-gallery="research" data-en="Fig. 2 — 3D OPTUM GX computational domain and cutaway visualization of the anchor failure zone." data-vi="Hình 2 — Miền tính toán 3D trong OPTUM GX và mặt cắt vùng phá hoại phía trên bản neo.">
+              <img src="assets/img/research/fig2-model.webp" alt="3D OPTUM GX computational domain and failure visualization" loading="lazy">
+              <figcaption>
+                <span class="en"><b>Fig. 2</b> · 3D OPTUM GX model &amp; failure zone</span>
+                <span class="vi"><b>Hình 2</b> · Mô hình 3D OPTUM GX &amp; vùng phá hoại</span>
+              </figcaption>
+            </figure>
+
+            <figure class="fig" data-gallery="research" data-en="Fig. 3 — Overall architecture of the proposed knowledge-guided LLM-assisted MAS for OPTUM GX." data-vi="Hình 3 — Kiến trúc tổng thể hệ thống đa tác tử (MAS) có hướng dẫn tri thức cho OPTUM GX.">
+              <img src="assets/img/research/fig3-architecture.webp" alt="LLM-assisted MAS architecture" loading="lazy">
+              <figcaption>
+                <span class="en"><b>Fig. 3</b> · Knowledge-guided MAS architecture</span>
+                <span class="vi"><b>Hình 3</b> · Kiến trúc hệ thống MAS hướng dẫn tri thức</span>
+              </figcaption>
+            </figure>
+
+            <figure class="fig" data-gallery="research" data-en="Fig. 4 — Multi-agent coordination workflow (Planner, Builder, Validator, OPTUM GX, Auditor)." data-vi="Hình 4 — Luồng phối hợp đa tác tử (Planner, Builder, Validator, OPTUM GX, Auditor).">
+              <img src="assets/img/research/fig4-workflow.webp" alt="Multi-agent workflow diagram" loading="lazy">
+              <figcaption>
+                <span class="en"><b>Fig. 4</b> · Multi-agent execution &amp; audit loop</span>
+                <span class="vi"><b>Hình 4</b> · Vòng lặp thực thi &amp; kiểm toán đa tác tử</span>
+              </figcaption>
+            </figure>
+
+            <figure class="fig" data-gallery="research" data-en="Fig. 9 — Effect of soil layering and anchor inclination on 3D failure mechanisms." data-vi="Hình 9 — Ảnh hưởng của phân lớp đất và góc nghiêng bản neo đến cơ chế phá hoại 3D.">
+              <img src="assets/img/research/fig9-mechanism.webp" alt="3D failure mechanisms under varying soil layering and inclination" loading="lazy">
+              <figcaption>
+                <span class="en"><b>Fig. 9</b> · 3D failure mechanisms across soil layers</span>
+                <span class="vi"><b>Hình 9</b> · Cơ chế phá hoại 3D theo phân lớp đất</span>
+              </figcaption>
+            </figure>
+
+            <figure class="fig" data-gallery="research" data-en="Fig. 12 — Graphical user interface of the framework: natural-language chat view and 3D results inspection." data-vi="Hình 12 — Giao diện người dùng: tương tác ngôn ngữ tự nhiên và trực quan hóa kết quả mô hình 3D.">
+              <img src="assets/img/research/fig12-gui.webp" alt="Framework graphical user interface" loading="lazy">
+              <figcaption>
+                <span class="en"><b>Fig. 12</b> · Chat &amp; 3D inspection interface</span>
+                <span class="vi"><b>Hình 12</b> · Giao diện chat &amp; trực quan hóa 3D</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p class="credit">
+            <span class="en">Figures reproduced for author portfolio display from Pham-Tran, Nguyen-Quang, La &amp; Nguyen, <i>Ocean Engineering</i> 373 (2027) 129666, DOI: 10.1016/j.oceaneng.2026.129666. © Elsevier Ltd.</span>
+            <span class="vi">Hình minh họa trích cho trang cá nhân tác giả từ Pham-Tran, Nguyen-Quang, La &amp; Nguyen, <i>Ocean Engineering</i> 373 (2027) 129666, DOI: 10.1016/j.oceaneng.2026.129666. © Elsevier Ltd.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION & EXPERIENCE ===================== -->
+    <section class="block reveal" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span class="num">02</span>
+            <span class="en">Experience &amp; Education</span>
+            <span class="vi">Kinh nghiệm &amp; Học vấn</span>
+          </h2>
+          <p class="en">Academic research, production web maintenance, and undergraduate training in software engineering.</p>
+          <p class="vi">Nghiên cứu khoa học, vận hành kỹ thuật website thực tế và đào tạo đại học ngành Kỹ thuật Phần mềm.</p>
+        </div>
+
+        <div class="timeline-wrap">
+          <div>
+            <h3><span class="en">Experience</span><span class="vi">Kinh nghiệm làm việc</span></h3>
+            <ol class="timeline">
+              <li class="now">
+                <span class="when"><span class="en">Apr 2026 – Present</span><span class="vi">04/2026 – Hiện tại</span></span>
+                <h4><span class="en">Research Assistant</span><span class="vi">Trợ lý Nghiên cứu (Research Assistant)</span></h4>
+                <div class="where">
+                  <span class="en">Smart Computing in Civil Engineering (SCCE) Research Group · Ton Duc Thang University</span>
+                  <span class="vi">Nhóm nghiên cứu SCCE · Đại học Tôn Đức Thắng (TDTU)</span>
+                </div>
+                <ul>
+                  <li class="en">Advised by Assoc. Prof. Dr. Tan Nguyen.</li>
+                  <li class="vi">Hướng dẫn bởi PGS. TS. Tấn Nguyễn.</li>
+                  <li class="en">Designed and implemented knowledge-guided multi-agent automation workflows integrating LLM planning with deterministic validation and engineering solvers.</li>
+                  <li class="vi">Thiết kế và triển khai hệ thống đa tác tử hướng dẫn tri thức, kết hợp lập kế hoạch bằng LLM với kiểm chứng tất định và bộ giải kỹ thuật.</li>
+                  <li class="en">Co-authored peer-reviewed publication in <i>Ocean Engineering</i> (Elsevier, 2027).</li>
+                  <li class="vi">Đồng tác giả bài báo công bố trên tạp chí <i>Ocean Engineering</i> (Elsevier, 2027).</li>
+                </ul>
+              </li>
+
+              <li class="now">
+                <span class="when"><span class="en">Sep 2026 – Present</span><span class="vi">09/2026 – Hiện tại</span></span>
+                <h4><span class="en">Technical Maintainer</span><span class="vi">Technical Maintainer (Bảo trì Kỹ thuật Web)</span></h4>
+                <div class="where">
+                  <span class="en">Hoang Nam International Travel Co., Ltd. · <a href="https://dienbientourist.com" target="_blank" rel="noopener">dienbientourist.com</a></span>
+                  <span class="vi">Công ty TNHH Lữ hành Quốc tế Hoàng Nam · <a href="https://dienbientourist.com" target="_blank" rel="noopener">dienbientourist.com</a></span>
+                </div>
+                <ul>
+                  <li class="en">Technical maintenance of production website, Google Search Console diagnostics, crawl &amp; indexing hygiene (<code>robots.txt</code>, canonicals).</li>
+                  <li class="vi">Bảo trì kỹ thuật website vận hành thực tế, theo dõi Google Search Console, tối ưu chỉ mục tìm kiếm (<code>robots.txt</code>, canonical).</li>
+                  <li class="en">HTTP 404/5xx triage, DNS/SSL monitoring, and hosting coordination.</li>
+                  <li class="vi">Xử lý lỗi HTTP 404/5xx, giám sát DNS/SSL và phối hợp vận hành hạ tầng hosting.</li>
+                </ul>
+                <div class="thumb" data-single-lightbox data-en="dienbientourist.com — Live production website of Hoang Nam International Travel Co., Ltd." data-vi="dienbientourist.com — Giao diện thực tế website Công ty TNHH Lữ hành Quốc tế Hoàng Nam.">
+                  <img src="assets/img/projects/dienbientourist.webp" alt="dienbientourist.com live homepage" loading="lazy">
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h3><span class="en">Education</span><span class="vi">Học vấn</span></h3>
+            <ol class="timeline">
+              <li class="now">
+                <span class="when"><span class="en">Aug 2023 – Mar 2027 (Expected)</span><span class="vi">08/2023 – 03/2027 (Dự kiến)</span></span>
+                <h4><span class="en">B.Eng. in Software Engineering</span><span class="vi">Cử nhân Kỹ thuật Phần mềm</span></h4>
+                <div class="where">
+                  <span class="en">Gia Dinh University (GDU) · Ho Chi Minh City</span>
+                  <span class="vi">Đại học Gia Định (GDU) · TP. Hồ Chí Minh</span>
+                </div>
+                <ul>
+                  <li class="en">Current GPA: <strong>3.6 / 4.0</strong>.</li>
+                  <li class="vi">Điểm trung bình tích lũy (GPA): <strong>3.6 / 4.0</strong>.</li>
+                  <li class="en">Core coursework: Software Design Patterns, Clean Architecture, Operating Systems, Data Structures &amp; Algorithms, Database Systems, and Full-Stack Web Engineering.</li>
+                  <li class="vi">Trọng tâm học tập: Mẫu thiết kế phần mềm (Design Patterns), Kiến trúc sạch, Hệ điều hành, Cấu trúc dữ liệu &amp; Giải thuật, Cơ sở dữ liệu và Phát triển Web Full-stack.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SELECTED PROJECTS ===================== -->
+    <section class="block reveal" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span class="num">03</span>
+            <span class="en">Selected Projects</span>
+            <span class="vi">Dự án Tiêu biểu</span>
+          </h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter active" type="button" data-filter="all"><span class="en">All</span><span class="vi">Tất cả</span></button>
+            <button class="filter" type="button" data-filter="web"><span class="en">Web &amp; Architecture</span><span class="vi">Web &amp; Kiến trúc</span></button>
+            <button class="filter" type="button" data-filter="systems"><span class="en">Systems</span><span class="vi">Hệ thống</span></button>
+            <button class="filter" type="button" data-filter="industry"><span class="en">Operations</span><span class="vi">Vận hành</span></button>
+          </div>
+        </div>
+
+        <div class="projects">
+          <!-- 1. Featured: JSB-MotorbikeShop -->
+          <article class="project featured" data-cat="web">
+            <div class="shot" data-gallery="motorbike" data-index="0">
+              <img src="assets/img/motorbike/home.webp" alt="JSB-MotorbikeShop storefront interface" loading="lazy">
+              <span class="count">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span class="en">10 slides · UI + Architecture</span>
+                <span class="vi">10 ảnh · Giao diện + Sơ đồ</span>
+              </span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker"><span class="en">Featured · Clean Architecture &amp; Design Patterns</span><span class="vi">Nổi bật · Clean Architecture &amp; Design Patterns</span></div>
+              <h3>JSB-MotorbikeShop</h3>
+              <p class="en">
+                Full-stack motorbike &amp; accessories e-commerce platform engineered around strict 4-layer Clean Architecture (<code>Infrastructure → Adapters → Business → Domain</code>) to showcase maintainable enterprise design patterns in Java.
+              </p>
+              <p class="vi">
+                Hệ thống thương mại điện tử xe máy và phụ kiện xây dựng theo chuẩn Clean Architecture 4 lớp (<code>Infrastructure → Adapters → Business → Domain</code>), minh họa cách áp dụng các mẫu thiết kế phần mềm trong Java thực tế.
+              </p>
+              <ul>
+                <li class="en"><b>Design Patterns:</b> Use Case Interactor, Repository Ports &amp; Adapters, Presenter + ViewModel mapping, Input/Output Boundaries, and Spring DI wiring.</li>
+                <li class="vi"><b>Mẫu thiết kế:</b> Use Case Interactor, Repository Ports &amp; Adapters, Presenter + ViewModel, Input/Output Boundary và DI qua cấu hình Spring.</li>
+                <li class="en"><b>Scale &amp; Verification:</b> 90 use cases, 51 endpoints, Apache POI Excel bulk import, MS SQL Server schema with triggers, and 393 JUnit 5 test cases across 71 test suites.</li>
+                <li class="vi"><b>Quy mô &amp; kiểm thử:</b> 90 use cases, 51 endpoints, nhập Excel hàng loạt (Apache POI), CSDL SQL Server có trigger, và 393 test cases JUnit 5 trên 71 bộ kiểm thử.</li>
+              </ul>
+              <div class="stack">
+                <span>Java 17</span><span>Spring Boot 3.5</span><span>Spring Security</span><span>SQL Server</span><span>JUnit 5</span><span>Clean Architecture</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/hayamij/JSB-MotorbikeShop" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="#projects" data-gallery="motorbike" data-index="1">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                  <span class="en">Architecture Diagram</span>
+                  <span class="vi">Xem sơ đồ kiến trúc</span>
+                </a>
+                <a href="#projects" data-gallery="motorbike" data-index="5">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span class="en">Browse 9 Screenshots</span>
+                  <span class="vi">Xem 9 ảnh giao diện</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. tetOS -->
+          <article class="project" data-cat="systems">
+            <div class="shot dark-shot" data-gallery="tetos" data-index="0">
+              <img src="assets/img/projects/tetos-cli.webp" alt="tetOS 32-bit x86 kernel and shell running in QEMU" loading="lazy">
+              <span class="count">QEMU · x86</span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker"><span class="en">Operating Systems · Bare-Metal x86</span><span class="vi">Lập trình Hệ điều hành · Bare-Metal x86</span></div>
+              <h3>tetOS</h3>
+              <p class="en">
+                A bare-metal 32-bit x86 operating system built from scratch in NASM Assembly and C. Boots directly in QEMU with a custom bootloader, protected-mode kernel, GDT/IDT/ISR interrupt handling, PMM &amp; VMM paging, heap allocator, ATA disk &amp; <code>tetFS</code> filesystem, PS/2 keyboard driver, VGA text mode, and an interactive shell.
+              </p>
+              <p class="vi">
+                Hệ điều hành x86 32-bit viết từ con số 0 bằng Assembly (NASM) và C. Tự khởi động trên QEMU với bootloader tự viết, kernel chế độ protected mode, xử lý ngắt GDT/IDT/ISR, quản lý bộ nhớ vật lý/ảo (PMM/VMM paging), cấp phát heap, đọc đĩa ATA &amp; hệ thống tệp <code>tetFS</code>, driver bàn phím PS/2 và shell tương tác.
+              </p>
+              <div class="stack">
+                <span>C</span><span>x86 Assembly</span><span>NASM</span><span>QEMU</span><span>GDB</span><span>Make</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/hayamij/tetOS" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. HayaHub -->
+          <article class="project" data-cat="web">
+            <div class="shot" data-gallery="hayahub" data-index="0">
+              <img src="assets/img/projects/hayahub-dashboard1.webp" alt="HayaHub personal management dashboard" loading="lazy">
+              <span class="count">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>6 views</span>
+              </span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker"><span class="en">Full-Stack Web · Monorepo &amp; DDD</span><span class="vi">Web Full-Stack · Monorepo &amp; DDD</span></div>
+              <h3>HayaHub</h3>
+              <p class="en">
+                All-in-one personal command center unifying expense tracking, projects, calendar, recurring subscriptions, wishlists, quotes, and Cloudinary photos. Built as a Turborepo monorepo with 4-layer Clean Architecture, generic Mapper &amp; CRUD hook abstractions, and offline-first hybrid storage (LocalStorage + GitHub API).
+              </p>
+              <p class="vi">
+                Nền tảng quản lý cá nhân tích hợp chi tiêu, dự án, lịch, gói đăng ký định kỳ, wishlist, trích dẫn và thư viện ảnh Cloudinary. Thiết kế dạng Turborepo monorepo áp dụng Clean Architecture 4 lớp, mẫu Mapper &amp; Generic CRUD Hook và lưu trữ lai offline-first (LocalStorage + GitHub API).
+              </p>
+              <div class="stack">
+                <span>Next.js 15</span><span>React 18</span><span>TypeScript</span><span>TailwindCSS</span><span>Turborepo</span><span>Vitest</span>
+              </div>
+              <div class="project-links">
+                <a href="https://haya-hub-web.vercel.app" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  <span class="en">Live Demo</span><span class="vi">Xem trực tiếp</span>
+                </a>
+                <a href="https://github.com/hayamij/HayaHub" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Hospital Management System -->
+          <article class="project" data-cat="web">
+            <div class="shot contain-shot" data-single-lightbox data-src="assets/img/hms-arch.svg" data-en="Hospital Management System — Full-stack Clean Architecture across 4 user roles (Vue 3 + Express 5 + MS SQL Server)." data-vi="Hệ thống Quản lý Bệnh viện — Kiến trúc Clean Architecture cho 4 vai trò (Vue 3 + Express 5 + MS SQL Server).">
+              <img src="assets/img/hms-arch.svg" alt="Hospital Management System Clean Architecture diagram" loading="lazy">
+              <span class="count">52 Use Cases · 138 Tests</span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker"><span class="en">Full-Stack Web · Role-Based Portal</span><span class="vi">Web Full-Stack · Đa phân quyền</span></div>
+              <h3>Hospital Management System</h3>
+              <p class="en">
+                End-to-end hospital operations portal supporting Guest, Patient, Doctor, and Admin roles across appointments, medical records, billing, and messaging. Clean-architecture Node.js/Express 5 backend with 52 use cases, 54 REST routes, MS SQL Server schema (17 tables), Vue 3 + Pinia frontend, and 138 passing Vitest/Supertest tests.
+              </p>
+              <p class="vi">
+                Hệ thống quản lý vận hành bệnh viện với 4 vai trò (Khách, Bệnh nhân, Bác sĩ, Quản trị viên) cho lịch khám, bệnh án, hóa đơn và nhắn tin. Backend Node.js/Express 5 theo Clean Architecture gồm 52 use cases, 54 API routes, CSDL SQL Server (17 bảng), giao diện Vue 3 + Pinia và 138 bài kiểm thử Vitest/Supertest đạt toàn bộ.
+              </p>
+              <div class="stack">
+                <span>Vue 3</span><span>Pinia</span><span>Node.js</span><span>Express 5</span><span>SQL Server</span><span>Vitest</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/hayamij/Hospital-Management-System" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Little Roses Foundation Web -->
+          <article class="project" data-cat="web">
+            <div class="shot" data-single-lightbox data-en="Little Roses Foundation Web — Responsive charity portal deployed on Vercel." data-vi="Website Quỹ Bông Hồng Nhỏ — Cổng thông tin thiện nguyện triển khai trên Vercel.">
+              <img src="assets/img/projects/lrfoundation-live.webp" alt="Little Roses Foundation website screenshot" loading="lazy">
+              <span class="count">Live · Vercel</span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker"><span class="en">Web Design Contest · Frontend</span><span class="vi">Cuộc thi Thiết kế Web · Frontend</span></div>
+              <h3>Little Roses Foundation Web</h3>
+              <p class="en">
+                Responsive non-profit charity portal created for the Little Roses Foundation Web Design Contest—connecting donors and volunteers through campaign pages, donation flows, project updates, and transparent financial reporting.
+              </p>
+              <p class="vi">
+                Website thiện nguyện responsive xây dựng cho cuộc thi thiết kế web Quỹ Bông Hồng Nhỏ — kết nối nhà tài trợ và tình nguyện viên qua trang chiến dịch, cổng quyên góp, cập nhật dự án và báo cáo tài chính minh bạch.
+              </p>
+              <div class="stack">
+                <span>React</span><span>TypeScript</span><span>Vite</span><span>Responsive UI</span>
+              </div>
+              <div class="project-links">
+                <a href="https://lr-foundation-web.vercel.app" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  <span class="en">Live Site</span><span class="vi">Xem trang web</span>
+                </a>
+                <a href="https://github.com/hayamij/LR-Foundation-WEB" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. dienbientourist.com -->
+          <article class="project wide" data-cat="industry">
+            <div class="shot" data-single-lightbox data-en="dienbientourist.com — Production website maintained for Hoang Nam International Travel Co., Ltd." data-vi="dienbientourist.com — Website thương mại của Công ty TNHH Lữ hành Quốc tế Hoàng Nam.">
+              <img src="assets/img/projects/dienbientourist.webp" alt="dienbientourist.com live website" loading="lazy">
+              <span class="count">Production</span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker"><span class="en">Production Operations · Technical Maintainer</span><span class="vi">Vận hành Thực tế · Technical Maintainer</span></div>
+              <h3>dienbientourist.com</h3>
+              <p class="en">
+                Ongoing technical maintenance for Hoang Nam International Travel Co., Ltd. (since Sep 2026): resolving Google Search Console crawl/indexing anomalies, auditing <code>robots.txt</code> and canonicals, diagnosing HTTP 404/5xx errors, and coordinating DNS, SSL, and hosting reliability.
+              </p>
+              <p class="vi">
+                Bảo trì kỹ thuật định kỳ cho Công ty TNHH Lữ hành Quốc tế Hoàng Nam (từ 09/2026): xử lý cảnh báo thu thập/lập chỉ mục trên Google Search Console, rà soát <code>robots.txt</code> và thẻ canonical, khắc phục lỗi HTTP 404/5xx, và đảm bảo ổn định DNS/SSL/hosting.
+              </p>
+              <div class="stack">
+                <span>Search Console</span><span>Technical SEO</span><span>DNS / SSL</span><span>HTTP Diagnostics</span><span>Web Ops</span>
+              </div>
+              <div class="project-links">
+                <a href="https://dienbientourist.com" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  <span>dienbientourist.com</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="block reveal" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span class="num">04</span>
+            <span class="en">Skills &amp; Tech Stack</span>
+            <span class="vi">Kỹ năng &amp; Công nghệ</span>
+          </h2>
+          <p class="en">Languages, architectures, and infrastructure tools used across engineering projects.</p>
+          <p class="vi">Ngôn ngữ lập trình, kiến trúc và công cụ sử dụng trong các dự án phần mềm.</p>
+        </div>
+
+        <div class="skills">
+          <div class="skill-card">
+            <h3>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></i>
+              <span class="en">Programming Languages</span>
+              <span class="vi">Ngôn ngữ Lập trình</span>
+            </h3>
+            <div class="chips">
+              <span>Python</span><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>C</span><span>x86 Assembly</span><span>SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i>
+              <span class="en">Frameworks &amp; Architecture</span>
+              <span class="vi">Framework &amp; Kiến trúc</span>
+            </h3>
+            <div class="chips">
+              <span>Spring Boot</span><span>Next.js</span><span>React</span><span>Vue 3</span><span>Node.js / Express</span><span>TailwindCSS</span><span>Clean Architecture</span><span>Design Patterns</span><span>REST APIs</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i>
+              <span class="en">Databases, Testing &amp; Ops</span>
+              <span class="vi">CSDL, Kiểm thử &amp; Vận hành</span>
+            </h3>
+            <div class="chips">
+              <span>MS SQL Server</span><span>MySQL</span><span>Git &amp; GitHub</span><span>Docker</span><span>JUnit 5</span><span>Vitest</span><span>QEMU / GDB</span><span>Google Search Console</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="lang-row">
+          <span class="en"><b>Languages:</b> Vietnamese (Native) · English (B1).</span>
+          <span class="vi"><b>Ngoại ngữ:</b> Tiếng Việt (Bản ngữ) · Tiếng Anh (B1).</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== PHOTOGRAPHY GALLERY ===================== -->
+    <section class="block reveal" id="photography">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span class="num">05</span>
+            <span class="en">Photography</span>
+            <span class="vi">Nhiếp ảnh</span>
+          </h2>
+          <p class="en">Selected frames from portrait, street, automotive, and live-event series published on Behance.</p>
+          <p class="vi">Một số khung hình chọn lọc từ các bộ ảnh chân dung, đường phố, xe và sự kiện đăng trên Behance.</p>
+        </div>
+
+        <div class="gallery">
+          <figure data-gallery="photography" data-photo="true" data-en="Night Bokeh Portrait — PORTRAIT Series" data-vi="Chân dung ánh đèn đêm — Bộ ảnh PORTRAIT">
+            <img src="assets/img/photography/portrait-01.webp" alt="Night bokeh portrait photography" loading="lazy">
+            <figcaption><span class="en">PORTRAIT · Night Light</span><span class="vi">PORTRAIT · Ánh đèn đêm</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Lantern Warmth — Lunar 2025 Series" data-vi="Sắc đèn lồng — Bộ ảnh Tết 2025 (Lunar 2025)">
+            <img src="assets/img/photography/lunar-02.webp" alt="Lunar 2025 traditional ao dai portrait" loading="lazy">
+            <figcaption><span class="en">Lunar 2025 · Traditional Portrait</span><span class="vi">Lunar 2025 · Áo dài &amp; đèn lồng</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Lamborghini Huracán — [Saigon] Gumball 3000 (Sep 2024)" data-vi="Siêu xe Lamborghini — Gumball 3000 Sài Gòn (09/2024)">
+            <img src="assets/img/photography/gumball-01.webp" alt="Lamborghini at Saigon Gumball 3000" loading="lazy">
+            <figcaption><span class="en">Saigon Gumball 3000 · 2024</span><span class="vi">Gumball 3000 Sài Gòn · 2024</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Golden Hour Blossoms — Flowers Series" data-vi="Nắng chiều trên tán hoa — Bộ ảnh Flowers">
+            <img src="assets/img/photography/flowers-01.webp" alt="Golden hour park blossoms" loading="lazy">
+            <figcaption><span class="en">Flowers · Golden Hour</span><span class="vi">Flowers · Nắng chiều</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Stage Violinist — GDU 1001CLUB Concert 2024" data-vi="Nghệ sĩ violin trên sân khấu — Đêm nhạc GDU 1001CLUB 2024">
+            <img src="assets/img/photography/concert-02.webp" alt="Violinist performing at GDU 1001CLUB concert" loading="lazy">
+            <figcaption><span class="en">GDU 1001CLUB Concert · 2024</span><span class="vi">GDU 1001CLUB Concert · 2024</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Paper Lanterns &amp; Blossoms — PORTRAIT Series" data-vi="Đèn lồng giấy và hoa đào — Bộ ảnh PORTRAIT">
+            <img src="assets/img/photography/portrait-03.webp" alt="Portrait beside white paper lanterns" loading="lazy">
+            <figcaption><span class="en">PORTRAIT · Soft Daylight</span><span class="vi">PORTRAIT · Ánh sáng dịu</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Night Parade — [Saigon] Gumball 3000 (Sep 2024)" data-vi="Đêm hội siêu xe — Gumball 3000 Sài Gòn (09/2024)">
+            <img src="assets/img/photography/gumball-03.webp" alt="Supercars at night during Saigon Gumball 3000" loading="lazy">
+            <figcaption><span class="en">Saigon Gumball 3000 · Night</span><span class="vi">Gumball 3000 · Đêm Sài Gòn</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Stage Spotlight — Acer Predator 2023" data-vi="Ánh đèn sân khấu — Sự kiện Acer Predator 2023">
+            <img src="assets/img/photography/predator-01.webp" alt="Stage portrait at Acer Predator 2023" loading="lazy">
+            <figcaption><span class="en">Acer Predator Event · 2023</span><span class="vi">Sự kiện Acer Predator · 2023</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Through the Lens — PORTRAIT Series" data-vi="Qua khung ngắm — Bộ ảnh PORTRAIT">
+            <img src="assets/img/photography/portrait-02.webp" alt="Person photographing city skyline from transit platform" loading="lazy">
+            <figcaption><span class="en">PORTRAIT · City Overpass</span><span class="vi">PORTRAIT · Ga trên cao</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Festive Lanterns — Lunar 2025 Series" data-vi="Phố đèn lồng — Bộ ảnh Tết 2025 (Lunar 2025)">
+            <img src="assets/img/photography/lunar-03.webp" alt="Portrait surrounded by colorful festive lanterns" loading="lazy">
+            <figcaption><span class="en">Lunar 2025 · Lanterns</span><span class="vi">Lunar 2025 · Phố đèn lồng</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Cosplay Portrait — Japan Vietnam Festival 2024" data-vi="Chân dung cosplay — Lễ hội Việt – Nhật 2024">
+            <img src="assets/img/photography/jvf-01.webp" alt="Cosplay portrait at Japan Vietnam Festival 2024" loading="lazy">
+            <figcaption><span class="en">Japan Vietnam Festival · 2024</span><span class="vi">Lễ hội Việt – Nhật · 2024</span></figcaption>
+          </figure>
+
+          <figure data-gallery="photography" data-photo="true" data-en="Saigon Alleyway &amp; Bougainvillea — Flowers Series" data-vi="Hẻm Sài Gòn và giàn hoa giấy — Bộ ảnh Flowers">
+            <img src="assets/img/photography/flowers-02.webp" alt="Saigon alley with bougainvillea and motorbike" loading="lazy">
+            <figcaption><span class="en">Flowers · Saigon Alley</span><span class="vi">Flowers · Hẻm Sài Gòn</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery-cta">
+          <a class="pill primary" href="https://www.behance.net/phuongtwan" target="_blank" rel="noopener">
+            <span class="en">Full Albums on Behance</span>
+            <span class="vi">Xem trọn bộ trên Behance</span>
+          </a>
+          <a class="pill" href="https://www.instagram.com/ptuan.foto/" target="_blank" rel="noopener">
+            <span>Instagram @ptuan.foto</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="block reveal" id="contact">
+      <div class="container contact">
+        <div>
+          <div class="eyebrow">
+            <span class="en">Get in Touch</span>
+            <span class="vi">Kết nối</span>
+          </div>
+          <h2>
+            <span class="en">Open to research collaborations, AI engineering roles &amp; freelance work.</span>
+            <span class="vi">Sẵn sàng trao đổi về nghiên cứu, vị trí kỹ sư AI/phần mềm &amp; dự án cộng tác.</span>
+          </h2>
+          <p class="en">
+            Whether you want to discuss multi-agent automation, software architecture, graduate research opportunities, or photography commissions, feel free to write directly.
+          </p>
+          <p class="vi">
+            Nếu bạn muốn trao đổi về hệ thống đa tác tử, kiến trúc phần mềm, cơ hội nghiên cứu hoặc dự án web/nhiếp ảnh, hãy nhắn trực tiếp qua email bên dưới.
+          </p>
+          <a class="mail-big" href="mailto:phuongtuan.dev@gmail.com">
+            phuongtuan.dev@gmail.com
+          </a>
+        </div>
+
+        <ul class="contact-list">
+          <li>
+            <a href="https://github.com/hayamij" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+              <span><strong>GitHub</strong><small>github.com/hayamij</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user=-PYuAnkAAAAJ" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+              <span><strong>Google Scholar</strong><small>Publications &amp; citations</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://orcid.org/0009-0003-0139-4929" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.6 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM7.6 10h1.6v7H7.6v-7zm3.4 0h3.3c2.4 0 4.1 1.5 4.1 3.5S16.7 17 14.3 17H11v-7zm1.6 1.4v4.2h1.6c1.6 0 2.5-.8 2.5-2.1s-.9-2.1-2.5-2.1h-1.6z"/></svg>
+              <span><strong>ORCID</strong><small>0009-0003-0139-4929</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.researchgate.net/profile/Tuan-Phuong-Nguyen-Quang" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16V8h4a2.5 2.5 0 0 1 0 5H8m4 0 3.5 3"/></svg>
+              <span><strong>ResearchGate</strong><small>Tuan-Phuong-Nguyen-Quang</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/ptuan.foto/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <span><strong>Instagram</strong><small>@ptuan.foto · Photography</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/phuongtuan.2312/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <span><strong>Facebook</strong><small>phuongtuan.2312</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://discord.com/users/457128222794973194" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0m4 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/><path d="M7.5 7.5c3.5-1 5.5-1 9 0M7 16.5c3.5 1 6.5 1 10 0"/><path d="M15.5 17c0 1 1.5 3 2 3 1.5 0 2.833-1.667 3.5-3 .667-1.667.5-5.833-1.5-11.5-1.457-1.015-3-1.34-4.5-1.5l-1 2.5M8.5 17c0 1-1.5 3-2 3-1.5 0-2.833-1.667-3.5-3-.667-1.667-.5-5.833 1.5-11.5 1.457-1.015 3-1.34 4.5-1.5l1 2.5"/></svg>
+              <span><strong>Discord</strong><small>hayamij</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://bio.link/hayami" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span><strong>Bio Link</strong><small>bio.link/hayami</small></span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>
+        © <span id="year">2026</span>
+        <span class="en">Tuan-Phuong Nguyen-Quang</span>
+        <span class="vi">Nguyễn Quang Tuấn Phương</span>
+      </span>
+      <span>
+        <span class="en">Built with plain HTML, CSS &amp; JS · Hosted on GitHub Pages</span>
+        <span class="vi">Xây dựng bằng HTML, CSS &amp; JS thuần · Triển khai trên GitHub Pages</span>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <span class="lb-counter" id="lb-counter"></span>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <figure>
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
