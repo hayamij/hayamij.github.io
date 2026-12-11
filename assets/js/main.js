@@ -29,7 +29,7 @@
     setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark');
   });
 
-  /* ---------- Sticky header & mobile nav ---------- */
+  /* ---------- Mobile Nav ---------- */
   const header = document.querySelector('.site-header');
   const navLinks = document.getElementById('nav-links');
   const menuBtn = document.getElementById('menu-btn');
@@ -47,7 +47,7 @@
     });
   }
 
-  /* ---------- Active section spy & ambient photo crossfade ---------- */
+  /* ---------- Active section spy & ambient nature crossfade ---------- */
   const sections = [...document.querySelectorAll('main section[id]')];
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
   const ambientLayers = [...document.querySelectorAll('.ambient-layer[data-for]')];
@@ -56,8 +56,7 @@
     navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
     let matched = false;
     ambientLayers.forEach(layer => {
-      const ids = (layer.dataset.for || '').split(' ');
-      const on = ids.includes(id);
+      const on = (layer.dataset.for || '').split(' ').includes(id);
       layer.classList.toggle('active', on);
       if (on) matched = true;
     });
@@ -74,12 +73,11 @@
   }
   activateSection('about');
 
-  /* ---------- Scroll-linked continuous motion (rAF) ---------- */
+  /* ---------- Scroll-linked continuous parallax (rAF) ---------- */
   const progressBar = document.getElementById('scroll-progress');
   const heroArtImg = document.querySelector('.hero-art img');
   const portrait = document.querySelector('.portrait');
-  const artSections = [...document.querySelectorAll('section.block.art-tint')];
-  const floatItems = [...document.querySelectorAll('[data-scroll-float]')];
+  const panoBands = [...document.querySelectorAll('.pano-band')];
 
   let ticking = false;
   function onScrollFrame() {
@@ -94,36 +92,24 @@
 
     if (reducedMotion) return;
 
-    // Gentle global ambient backdrop drift
-    const bgShift = (pct - 0.5) * -90;
-    document.documentElement.style.setProperty('--bg-shift', `${bgShift.toFixed(1)}px`);
+    document.documentElement.style.setProperty('--bg-shift', `${((pct - 0.5) * -90).toFixed(1)}px`);
 
-    // Hero parallax depth
     if (heroArtImg && y < vh * 1.4) {
-      heroArtImg.style.setProperty('--hero-parallax', `${(y * 0.22).toFixed(1)}px`);
+      heroArtImg.style.setProperty('--hero-parallax', `${(y * 0.24).toFixed(1)}px`);
     }
     if (portrait && y < vh * 1.4) {
       const p = Math.min(1, y / vh);
-      portrait.style.transform = `translate3d(0, ${(p * -20).toFixed(1)}px, 0)`;
-      portrait.style.setProperty('--frame-parallax', `${(p * 18).toFixed(1)}px`);
-      portrait.style.setProperty('--badge-parallax', `${(p * -14).toFixed(1)}px`);
+      portrait.style.transform = `translate3d(0, ${(p * -22).toFixed(1)}px, 0)`;
+      portrait.style.setProperty('--frame-parallax', `${(p * 20).toFixed(1)}px`);
     }
 
-    // Section tinted photo parallax
-    artSections.forEach(sec => {
-      const r = sec.getBoundingClientRect();
-      if (r.bottom < -120 || r.top > vh + 120) return;
-      const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
-      sec.style.setProperty('--sec-shift', `${(norm * -44).toFixed(1)}px`);
-    });
-
-    // Subtle scroll-coupled floating motion on cards / editorial figures
-    floatItems.forEach(el => {
-      const r = el.getBoundingClientRect();
+    panoBands.forEach((band, idx) => {
+      const r = band.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) return;
-      const speed = parseFloat(el.dataset.scrollFloat || '14');
       const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
-      el.style.setProperty('--float-y', `${(norm * speed).toFixed(1)}px`);
+      band.style.setProperty('--pano-y', `${(norm * -64).toFixed(1)}px`);
+      const dir = idx % 2 === 0 ? 1 : -1;
+      band.style.setProperty('--pano-x', `${(norm * 38 * dir).toFixed(1)}px`);
     });
   }
 
@@ -138,20 +124,18 @@
   window.addEventListener('resize', scheduleScrollFrame, { passive: true });
   scheduleScrollFrame();
 
-  /* ---------- Scroll reveal + staggered entrances ---------- */
-  // Automatically tag child items inside grids for smooth staggered reveals
-  document.querySelectorAll('.fig-grid .fig, .projects .project, .skills .skill-card, .gallery figure, .contact-list li').forEach(el => {
-    el.classList.add('stagger');
+  /* ---------- Directional Scroll Entrances ---------- */
+  document.querySelectorAll('.fig-grid .anim, .gallery .anim').forEach(el => {
     const siblings = [...el.parentElement.children];
     const idx = siblings.indexOf(el);
-    el.style.setProperty('--d', `${(idx % 6) * 65}ms`);
+    el.style.setProperty('--d', `${(idx % 4) * 75}ms`);
   });
 
-  const revealTargets = [...document.querySelectorAll('.reveal, .stagger')];
+  const animTargets = [...document.querySelectorAll('.anim')];
 
-  function checkVisibleReveals() {
+  function checkVisibleAnims() {
     const vh = window.innerHeight || 900;
-    revealTargets.forEach(el => {
+    animTargets.forEach(el => {
       if (el.classList.contains('in')) return;
       const r = el.getBoundingClientRect();
       if (r.top < vh + 60 && r.bottom > -60) el.classList.add('in');
@@ -162,13 +146,11 @@
     html.classList.add('js-reveal');
     if (location.hash) {
       try {
-        const target = document.querySelector(location.hash);
-        target?.classList.add('in');
-        target?.querySelectorAll('.stagger').forEach(c => c.classList.add('in'));
+        document.querySelector(location.hash)?.querySelectorAll('.anim').forEach(c => c.classList.add('in'));
       } catch {}
     }
-    checkVisibleReveals();
-    window.addEventListener('load', checkVisibleReveals);
+    checkVisibleAnims();
+    window.addEventListener('load', checkVisibleAnims);
     const revObs = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -176,35 +158,148 @@
           revObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0, rootMargin: '70px 0px 70px 0px' });
-    revealTargets.forEach(el => { if (!el.classList.contains('in')) revObs.observe(el); });
+    }, { threshold: 0, rootMargin: '60px 0px 60px 0px' });
+    animTargets.forEach(el => { if (!el.classList.contains('in')) revObs.observe(el); });
     window.addEventListener('hashchange', () => {
       try {
-        const target = document.querySelector(location.hash);
-        target?.classList.add('in');
-        target?.querySelectorAll('.stagger').forEach(c => c.classList.add('in'));
+        document.querySelector(location.hash)?.querySelectorAll('.anim').forEach(c => c.classList.add('in'));
       } catch {}
-      setTimeout(checkVisibleReveals, 50);
+      setTimeout(checkVisibleAnims, 50);
     });
-    window.addEventListener('scroll', checkVisibleReveals, { passive: true });
+    window.addEventListener('scroll', checkVisibleAnims, { passive: true });
   } else {
-    revealTargets.forEach(el => el.classList.add('in'));
+    animTargets.forEach(el => el.classList.add('in'));
   }
 
-  /* ---------- Project filters ---------- */
+  /* ---------- Full-Width Auto-Sliding Projects Banner Carousel ---------- */
+  const carouselShell = document.getElementById('projects-carousel');
+  const track = document.getElementById('carousel-track');
+  const allSlides = [...document.querySelectorAll('.carousel-slide')];
+  const dotsWrap = document.getElementById('carousel-dots');
+  const slideNumEl = document.getElementById('slide-num');
+  const prevBtn = document.getElementById('car-prev');
+  const nextBtn = document.getElementById('car-next');
   const filterBtns = document.querySelectorAll('.filter[data-filter]');
-  const projectCards = document.querySelectorAll('.project[data-cat]');
+
+  const AUTO_MS = 5500;
+  let visibleSlides = [...allSlides];
+  let currentSlide = 0;
+  let autoTimer = null;
+  let paused = false;
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function buildDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = '';
+    visibleSlides.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'car-dot' + (i === currentSlide ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-label', `Project ${i + 1} of ${visibleSlides.length}`);
+      btn.setAttribute('aria-selected', String(i === currentSlide));
+      btn.addEventListener('click', () => {
+        goToSlide(i);
+        restartAuto();
+      });
+      dotsWrap.appendChild(btn);
+    });
+  }
+
+  function updateCarouselUI() {
+    if (!track || !visibleSlides.length) return;
+    track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+    if (slideNumEl) slideNumEl.textContent = `${pad2(currentSlide + 1)} / ${pad2(visibleSlides.length)}`;
+    // Rebuild active dot to cleanly restart its CSS progress animation
+    buildDots();
+    const multi = visibleSlides.length > 1;
+    if (prevBtn) prevBtn.style.visibility = multi ? 'visible' : 'hidden';
+    if (nextBtn) nextBtn.style.visibility = multi ? 'visible' : 'hidden';
+  }
+
+  function goToSlide(idx) {
+    if (!visibleSlides.length) return;
+    currentSlide = (idx + visibleSlides.length) % visibleSlides.length;
+    updateCarouselUI();
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (reducedMotion || paused || visibleSlides.length <= 1) return;
+    autoTimer = setInterval(() => {
+      if (!paused && !document.hidden && !lb?.classList.contains('open')) {
+        goToSlide(currentSlide + 1);
+      }
+    }, AUTO_MS);
+  }
+
+  function stopAuto() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function restartAuto() {
+    stopAuto();
+    startAuto();
+  }
+
+  function setPaused(val) {
+    paused = val;
+    carouselShell?.classList.toggle('paused', val);
+    if (val) stopAuto();
+    else startAuto();
+  }
+
+  prevBtn?.addEventListener('click', () => { goToSlide(currentSlide - 1); restartAuto(); });
+  nextBtn?.addEventListener('click', () => { goToSlide(currentSlide + 1); restartAuto(); });
+
+  carouselShell?.addEventListener('mouseenter', () => setPaused(true));
+  carouselShell?.addEventListener('mouseleave', () => setPaused(false));
+  carouselShell?.addEventListener('focusin', () => setPaused(true));
+  carouselShell?.addEventListener('focusout', () => setPaused(false));
+
+  carouselShell?.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { goToSlide(currentSlide - 1); restartAuto(); }
+    if (e.key === 'ArrowRight') { goToSlide(currentSlide + 1); restartAuto(); }
+  });
+
+  // Touch swipe support for mobile
+  let touchX = null;
+  carouselShell?.addEventListener('touchstart', e => {
+    touchX = e.touches[0].clientX;
+    setPaused(true);
+  }, { passive: true });
+  carouselShell?.addEventListener('touchend', e => {
+    if (touchX !== null) {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 45) goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+      touchX = null;
+    }
+    setPaused(false);
+  }, { passive: true });
+
+  // Category filter integration
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.filter;
       filterBtns.forEach(b => b.classList.toggle('active', b === btn));
-      projectCards.forEach(card => {
-        const match = cat === 'all' || (card.dataset.cat || '').split(' ').includes(cat);
-        card.classList.toggle('hidden', !match);
-        if (match) card.classList.add('in');
+      visibleSlides = [];
+      allSlides.forEach(slide => {
+        const match = cat === 'all' || (slide.dataset.cat || '').split(' ').includes(cat);
+        slide.classList.toggle('hidden', !match);
+        if (match) visibleSlides.push(slide);
       });
+      currentSlide = 0;
+      updateCarouselUI();
+      restartAuto();
     });
   });
+
+  updateCarouselUI();
+  startAuto();
 
   /* ---------- BibTeX toggle & copy ---------- */
   const bibToggle = document.getElementById('bib-toggle');
