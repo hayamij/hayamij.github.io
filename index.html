@@ -13,10 +13,6 @@
   <meta property="og:image" content="https://hayamij.github.io/assets/img/avatar.webp">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-
   <script>
     (() => {
       const h = document.documentElement;
@@ -33,6 +29,21 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Artistic Ambient Blurred Photo Stage (cross-fades with scroll) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-layer active" data-for="about" style="background-image:url('assets/img/photography/flowers-01.webp')"></div>
+    <div class="ambient-layer" data-for="research" style="background-image:url('assets/img/research/fig9-mechanism.webp')"></div>
+    <div class="ambient-layer" data-for="experience" style="background-image:url('assets/img/photography/portrait-02.webp')"></div>
+    <div class="ambient-layer" data-for="projects" style="background-image:url('assets/img/photography/gumball-03.webp')"></div>
+    <div class="ambient-layer" data-for="skills photography" style="background-image:url('assets/img/photography/lunar-02.webp')"></div>
+    <div class="ambient-layer" data-for="contact" style="background-image:url('assets/img/photography/portrait-01.webp')"></div>
+    <div class="ambient-veil"></div>
+    <div class="ambient-grain"></div>
+  </div>
 
   <!-- ===================== HEADER ===================== -->
   <header class="site-header">
@@ -71,6 +82,9 @@
   <main id="main">
     <!-- ===================== HERO / ABOUT ===================== -->
     <section class="hero" id="about">
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/img/photography/flowers-01.webp" alt="">
+      </div>
       <div class="container hero-grid">
         <div>
           <div class="eyebrow">
@@ -157,7 +171,7 @@
     </section>
 
     <!-- ===================== RESEARCH & PUBLICATIONS ===================== -->
-    <section class="block reveal" id="research">
+    <section class="block reveal art-tint" id="research">
       <div class="container">
         <div class="section-head">
           <h2>
@@ -218,7 +232,7 @@
             </div>
 
             <!-- Custom Workflow Diagram (SVG) -->
-            <div class="pipeline">
+            <div class="pipeline" data-scroll-float="14">
               <svg viewBox="0 0 460 350" role="img" aria-label="Knowledge-guided MAS to OPTUM GX workflow">
                 <defs>
                   <marker id="warr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -227,41 +241,41 @@
                 </defs>
                 <g style="color: var(--accent)">
                   <!-- Step 1: Request + KG -->
-                  <rect x="14" y="10" width="205" height="58" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.4"/>
-                  <text x="28" y="33" font-size="11.5" font-weight="700" fill="var(--text)" font-family="Inter, sans-serif">1. Planner (LLM)</text>
-                  <text x="28" y="51" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Natural-language → spec</text>
+                  <rect x="14" y="10" width="205" height="58" rx="10" fill="var(--surface-solid)" stroke="var(--line)" stroke-width="1.4"/>
+                  <text x="28" y="33" font-size="12" font-weight="700" fill="var(--text)">1. Planner (LLM)</text>
+                  <text x="28" y="51" font-size="11" fill="var(--muted)">Natural-language → spec</text>
 
                   <rect x="248" y="10" width="198" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
-                  <text x="262" y="33" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="Inter, sans-serif">Knowledge Graph</text>
-                  <text x="262" y="51" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Domain rules &amp; dependencies</text>
+                  <text x="262" y="33" font-size="12" font-weight="700" fill="var(--accent)">Knowledge Graph</text>
+                  <text x="262" y="51" font-size="11" fill="var(--muted)">Domain rules &amp; dependencies</text>
 
                   <line x1="219" y1="39" x2="246" y2="39" stroke="currentColor" stroke-width="1.5" marker-start="url(#warr)" marker-end="url(#warr)"/>
 
                   <!-- Step 2: Builder -->
                   <line x1="116" y1="68" x2="116" y2="96" stroke="currentColor" stroke-width="1.5" marker-end="url(#warr)"/>
-                  <rect x="14" y="98" width="432" height="52" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.4"/>
-                  <text x="28" y="120" font-size="11.5" font-weight="700" fill="var(--text)" font-family="Inter, sans-serif">2. Builder Agent</text>
-                  <text x="28" y="137" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Synthesizes isolated candidate model script from approved parameter changes</text>
+                  <rect x="14" y="98" width="432" height="52" rx="10" fill="var(--surface-solid)" stroke="var(--line)" stroke-width="1.4"/>
+                  <text x="28" y="120" font-size="12" font-weight="700" fill="var(--text)">2. Builder Agent</text>
+                  <text x="28" y="137" font-size="11" fill="var(--muted)">Synthesizes isolated candidate model script from approved parameter changes</text>
 
                   <!-- Step 3: Validator -->
                   <line x1="230" y1="150" x2="230" y2="176" stroke="currentColor" stroke-width="1.5" marker-end="url(#warr)"/>
-                  <rect x="14" y="178" width="432" height="52" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
-                  <text x="28" y="200" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="Inter, sans-serif">3. Deterministic Validator</text>
-                  <text x="28" y="217" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Checks geometry, ranges, AST integrity &amp; boundary rules</text>
+                  <rect x="14" y="178" width="432" height="52" rx="10" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="1.6"/>
+                  <text x="28" y="200" font-size="12" font-weight="700" fill="var(--accent)">3. Deterministic Validator</text>
+                  <text x="28" y="217" font-size="11" fill="var(--muted)">Checks geometry, ranges, AST integrity &amp; boundary rules</text>
 
                   <!-- Step 4: OPTUM GX -->
                   <line x1="230" y1="230" x2="230" y2="256" stroke="currentColor" stroke-width="1.5" marker-end="url(#warr)"/>
                   <rect x="14" y="258" width="205" height="68" rx="10" fill="var(--text)"/>
-                  <text x="28" y="283" font-size="11.5" font-weight="700" fill="var(--bg)" font-family="Inter, sans-serif">4. OPTUM GX 3D FELA</text>
-                  <text x="28" y="301" font-size="10.5" fill="var(--bg)" opacity="0.8" font-family="Inter, sans-serif">Mixed, UB &amp; LB stages</text>
-                  <text x="28" y="316" font-size="10" fill="var(--bg)" opacity="0.65" font-family="JetBrains Mono, monospace">Controlled solver run</text>
+                  <text x="28" y="283" font-size="12" font-weight="700" fill="var(--bg)">4. OPTUM GX 3D FELA</text>
+                  <text x="28" y="301" font-size="11" fill="var(--bg)" opacity="0.82">Mixed, UB &amp; LB stages</text>
+                  <text x="28" y="316" font-size="10.5" font-style="italic" fill="var(--bg)" opacity="0.7">Controlled solver run</text>
 
                   <!-- Step 5: Auditor -->
                   <line x1="219" y1="292" x2="246" y2="292" stroke="currentColor" stroke-width="1.5" marker-end="url(#warr)"/>
-                  <rect x="248" y="258" width="198" height="68" rx="10" fill="var(--surface)" stroke="#2e8b57" stroke-width="1.6"/>
-                  <text x="262" y="283" font-size="11.5" font-weight="700" fill="#2e8b57" font-family="Inter, sans-serif">5. Auditor &amp; Report</text>
-                  <text x="262" y="301" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">Reconciles inputs, logs &amp;</text>
-                  <text x="262" y="316" font-size="10.5" fill="var(--muted)" font-family="Inter, sans-serif">numerical evidence</text>
+                  <rect x="248" y="258" width="198" height="68" rx="10" fill="var(--surface-solid)" stroke="#2e8b57" stroke-width="1.6"/>
+                  <text x="262" y="283" font-size="12" font-weight="700" fill="#2e8b57">5. Auditor &amp; Report</text>
+                  <text x="262" y="301" font-size="11" fill="var(--muted)">Reconciles inputs, logs &amp;</text>
+                  <text x="262" y="316" font-size="11" fill="var(--muted)">numerical evidence</text>
                 </g>
               </svg>
               <p class="cap en">Conceptual overview of the hybrid LLM–deterministic workflow connecting natural-language requests to verified OPTUM GX runs.</p>
@@ -420,20 +434,19 @@
       </div>
     </section>
 
-    <!-- ===================== SELECTED PROJECTS ===================== -->
-    <section class="block reveal" id="projects">
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="block reveal art-tint" id="projects">
       <div class="container">
         <div class="section-head">
           <h2>
             <span class="num">03</span>
-            <span class="en">Selected Projects</span>
-            <span class="vi">Dự án Tiêu biểu</span>
+            <span class="en">Projects</span>
+            <span class="vi">Dự án</span>
           </h2>
           <div class="filters" role="group" aria-label="Filter projects">
             <button class="filter active" type="button" data-filter="all"><span class="en">All</span><span class="vi">Tất cả</span></button>
             <button class="filter" type="button" data-filter="web"><span class="en">Web &amp; Architecture</span><span class="vi">Web &amp; Kiến trúc</span></button>
             <button class="filter" type="button" data-filter="systems"><span class="en">Systems</span><span class="vi">Hệ thống</span></button>
-            <button class="filter" type="button" data-filter="industry"><span class="en">Operations</span><span class="vi">Vận hành</span></button>
           </div>
         </div>
 
@@ -603,33 +616,6 @@
               </div>
             </div>
           </article>
-
-          <!-- 6. dienbientourist.com -->
-          <article class="project wide" data-cat="industry">
-            <div class="shot" data-single-lightbox data-en="dienbientourist.com — Production website maintained for Hoang Nam International Travel Co., Ltd." data-vi="dienbientourist.com — Website thương mại của Công ty TNHH Lữ hành Quốc tế Hoàng Nam.">
-              <img src="assets/img/projects/dienbientourist.webp" alt="dienbientourist.com live website" loading="lazy">
-              <span class="count">Production</span>
-            </div>
-            <div class="project-body">
-              <div class="project-kicker"><span class="en">Production Operations · Technical Maintainer</span><span class="vi">Vận hành Thực tế · Technical Maintainer</span></div>
-              <h3>dienbientourist.com</h3>
-              <p class="en">
-                Ongoing technical maintenance for Hoang Nam International Travel Co., Ltd. (since Sep 2026): resolving Google Search Console crawl/indexing anomalies, auditing <code>robots.txt</code> and canonicals, diagnosing HTTP 404/5xx errors, and coordinating DNS, SSL, and hosting reliability.
-              </p>
-              <p class="vi">
-                Bảo trì kỹ thuật định kỳ cho Công ty TNHH Lữ hành Quốc tế Hoàng Nam (từ 09/2026): xử lý cảnh báo thu thập/lập chỉ mục trên Google Search Console, rà soát <code>robots.txt</code> và thẻ canonical, khắc phục lỗi HTTP 404/5xx, và đảm bảo ổn định DNS/SSL/hosting.
-              </p>
-              <div class="stack">
-                <span>Search Console</span><span>Technical SEO</span><span>DNS / SSL</span><span>HTTP Diagnostics</span><span>Web Ops</span>
-              </div>
-              <div class="project-links">
-                <a href="https://dienbientourist.com" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-                  <span>dienbientourist.com</span>
-                </a>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -690,7 +676,7 @@
     </section>
 
     <!-- ===================== PHOTOGRAPHY GALLERY ===================== -->
-    <section class="block reveal" id="photography">
+    <section class="block reveal art-tint" id="photography">
       <div class="container">
         <div class="section-head">
           <h2>
@@ -777,7 +763,7 @@
     </section>
 
     <!-- ===================== CONTACT ===================== -->
-    <section class="block reveal" id="contact">
+    <section class="block reveal art-tint" id="contact">
       <div class="container contact">
         <div>
           <div class="eyebrow">

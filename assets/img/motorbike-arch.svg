@@ -4,8 +4,8 @@
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f4e8c"/>
     </marker>
     <style>
-      .t { font-family: Inter, system-ui, -apple-system, sans-serif; }
-      .m { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+      .t { font-family: "Times New Roman", Times, Georgia, serif; }
+      .m { font-family: "Times New Roman", Times, Georgia, serif; }
     </style>
   </defs>
   <rect width="920" height="520" rx="14" fill="#f7f5f0"/>

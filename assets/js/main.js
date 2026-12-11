@@ -1,5 +1,6 @@
 (() => {
   const html = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Language & Theme ---------- */
   const TITLES = {
@@ -12,7 +13,7 @@
     html.lang = lang;
     document.title = TITLES[lang] || TITLES.en;
     try { localStorage.setItem('lang', lang); } catch {}
-    if (lb.classList.contains('open')) renderLightbox();
+    if (lb && lb.classList.contains('open')) renderLightbox();
   }
 
   function setTheme(theme) {
@@ -20,28 +21,18 @@
     try { localStorage.setItem('theme', theme); } catch {}
   }
 
-  const langBtn = document.getElementById('lang-toggle');
-  if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      setLang(html.dataset.lang === 'vi' ? 'en' : 'vi');
-    });
-  }
+  document.getElementById('lang-toggle')?.addEventListener('click', () => {
+    setLang(html.dataset.lang === 'vi' ? 'en' : 'vi');
+  });
 
-  const themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark');
-    });
-  }
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
 
   /* ---------- Sticky header & mobile nav ---------- */
   const header = document.querySelector('.site-header');
   const navLinks = document.getElementById('nav-links');
   const menuBtn = document.getElementById('menu-btn');
-
-  window.addEventListener('scroll', () => {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 12);
-  }, { passive: true });
 
   if (menuBtn && navLinks) {
     menuBtn.addEventListener('click', () => {
@@ -56,34 +47,125 @@
     });
   }
 
-  /* ---------- Active section spy ---------- */
-  const sections = document.querySelectorAll('main section[id]');
+  /* ---------- Active section spy & ambient photo crossfade ---------- */
+  const sections = [...document.querySelectorAll('main section[id]')];
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  const ambientLayers = [...document.querySelectorAll('.ambient-layer[data-for]')];
+
+  function activateSection(id) {
+    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    let matched = false;
+    ambientLayers.forEach(layer => {
+      const ids = (layer.dataset.for || '').split(' ');
+      const on = ids.includes(id);
+      layer.classList.toggle('active', on);
+      if (on) matched = true;
+    });
+    if (!matched && ambientLayers[0]) ambientLayers[0].classList.add('active');
+  }
+
   if ('IntersectionObserver' in window && sections.length) {
     const spy = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.id;
-        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+        if (entry.isIntersecting) activateSection(entry.target.id);
       });
-    }, { rootMargin: '-35% 0px -55% 0px' });
+    }, { rootMargin: '-32% 0px -52% 0px' });
     sections.forEach(s => spy.observe(s));
   }
+  activateSection('about');
 
-  /* ---------- Scroll reveal ---------- */
-  const reveals = [...document.querySelectorAll('.reveal')];
+  /* ---------- Scroll-linked continuous motion (rAF) ---------- */
+  const progressBar = document.getElementById('scroll-progress');
+  const heroArtImg = document.querySelector('.hero-art img');
+  const portrait = document.querySelector('.portrait');
+  const artSections = [...document.querySelectorAll('section.block.art-tint')];
+  const floatItems = [...document.querySelectorAll('[data-scroll-float]')];
+
+  let ticking = false;
+  function onScrollFrame() {
+    ticking = false;
+    const y = window.scrollY || 0;
+    const vh = window.innerHeight || 900;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    const pct = Math.min(1, Math.max(0, y / maxScroll));
+
+    if (header) header.classList.toggle('scrolled', y > 12);
+    if (progressBar) progressBar.style.transform = `scaleX(${pct})`;
+
+    if (reducedMotion) return;
+
+    // Gentle global ambient backdrop drift
+    const bgShift = (pct - 0.5) * -90;
+    document.documentElement.style.setProperty('--bg-shift', `${bgShift.toFixed(1)}px`);
+
+    // Hero parallax depth
+    if (heroArtImg && y < vh * 1.4) {
+      heroArtImg.style.setProperty('--hero-parallax', `${(y * 0.22).toFixed(1)}px`);
+    }
+    if (portrait && y < vh * 1.4) {
+      const p = Math.min(1, y / vh);
+      portrait.style.transform = `translate3d(0, ${(p * -20).toFixed(1)}px, 0)`;
+      portrait.style.setProperty('--frame-parallax', `${(p * 18).toFixed(1)}px`);
+      portrait.style.setProperty('--badge-parallax', `${(p * -14).toFixed(1)}px`);
+    }
+
+    // Section tinted photo parallax
+    artSections.forEach(sec => {
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) return;
+      const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+      sec.style.setProperty('--sec-shift', `${(norm * -44).toFixed(1)}px`);
+    });
+
+    // Subtle scroll-coupled floating motion on cards / editorial figures
+    floatItems.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const speed = parseFloat(el.dataset.scrollFloat || '14');
+      const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+      el.style.setProperty('--float-y', `${(norm * speed).toFixed(1)}px`);
+    });
+  }
+
+  function scheduleScrollFrame() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScrollFrame);
+    }
+  }
+
+  window.addEventListener('scroll', scheduleScrollFrame, { passive: true });
+  window.addEventListener('resize', scheduleScrollFrame, { passive: true });
+  scheduleScrollFrame();
+
+  /* ---------- Scroll reveal + staggered entrances ---------- */
+  // Automatically tag child items inside grids for smooth staggered reveals
+  document.querySelectorAll('.fig-grid .fig, .projects .project, .skills .skill-card, .gallery figure, .contact-list li').forEach(el => {
+    el.classList.add('stagger');
+    const siblings = [...el.parentElement.children];
+    const idx = siblings.indexOf(el);
+    el.style.setProperty('--d', `${(idx % 6) * 65}ms`);
+  });
+
+  const revealTargets = [...document.querySelectorAll('.reveal, .stagger')];
+
   function checkVisibleReveals() {
     const vh = window.innerHeight || 900;
-    reveals.forEach(el => {
+    revealTargets.forEach(el => {
       if (el.classList.contains('in')) return;
       const r = el.getBoundingClientRect();
       if (r.top < vh + 60 && r.bottom > -60) el.classList.add('in');
     });
   }
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+  if ('IntersectionObserver' in window && !reducedMotion) {
     html.classList.add('js-reveal');
     if (location.hash) {
-      try { document.querySelector(location.hash)?.classList.add('in'); } catch {}
+      try {
+        const target = document.querySelector(location.hash);
+        target?.classList.add('in');
+        target?.querySelectorAll('.stagger').forEach(c => c.classList.add('in'));
+      } catch {}
     }
     checkVisibleReveals();
     window.addEventListener('load', checkVisibleReveals);
@@ -94,15 +176,19 @@
           revObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0, rootMargin: '80px 0px 80px 0px' });
-    reveals.forEach(el => { if (!el.classList.contains('in')) revObs.observe(el); });
+    }, { threshold: 0, rootMargin: '70px 0px 70px 0px' });
+    revealTargets.forEach(el => { if (!el.classList.contains('in')) revObs.observe(el); });
     window.addEventListener('hashchange', () => {
-      try { document.querySelector(location.hash)?.classList.add('in'); } catch {}
+      try {
+        const target = document.querySelector(location.hash);
+        target?.classList.add('in');
+        target?.querySelectorAll('.stagger').forEach(c => c.classList.add('in'));
+      } catch {}
       setTimeout(checkVisibleReveals, 50);
     });
     window.addEventListener('scroll', checkVisibleReveals, { passive: true });
   } else {
-    reveals.forEach(el => el.classList.add('in'));
+    revealTargets.forEach(el => el.classList.add('in'));
   }
 
   /* ---------- Project filters ---------- */
@@ -115,6 +201,7 @@
       projectCards.forEach(card => {
         const match = cat === 'all' || (card.dataset.cat || '').split(' ').includes(cat);
         card.classList.toggle('hidden', !match);
+        if (match) card.classList.add('in');
       });
     });
   });
@@ -163,7 +250,6 @@
   let activeItems = [];
   let activeIndex = 0;
 
-  // Named project galleries (multi-image sets)
   const GALLERIES = {
     motorbike: [
       { src: 'assets/img/motorbike/home.webp', en: 'MotorbikeShop — Storefront catalog with filtering & search', vi: 'MotorbikeShop — Trang chủ danh mục xe máy & phụ kiện, lọc và tìm kiếm' },
@@ -228,7 +314,6 @@
     renderLightbox();
   }
 
-  // Bind triggers
   document.querySelectorAll('[data-gallery]').forEach(el => {
     el.addEventListener('click', e => {
       if (el.tagName === 'A') e.preventDefault();
@@ -237,7 +322,6 @@
         openLightbox(GALLERIES[key], Number(el.dataset.index || 0));
         return;
       }
-      // Group DOM elements sharing the same data-gallery key (e.g. research, photography)
       const group = [...document.querySelectorAll(`[data-gallery="${key}"]`)];
       const items = group.map(node => ({
         src: node.dataset.src || node.querySelector('img')?.getAttribute('src') || '',
@@ -273,7 +357,6 @@
     if (e.key === 'ArrowRight') step(1);
   });
 
-  // Update footer year cleanly
   const yr = document.getElementById('year');
   if (yr) yr.textContent = String(new Date().getFullYear());
 })();
