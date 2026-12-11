@@ -33,12 +33,12 @@
   <!-- Scroll Progress Hairline -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Pure Nature Scenery Behind All Content (Pine Forest → Snow Peaks → Alpine Lake) -->
-  <div class="ambient-stage" aria-hidden="true">
-    <div class="ambient-layer active" data-for="about" style="background-image:url('assets/img/nature/pine.webp')"></div>
-    <div class="ambient-layer" data-for="research experience" style="background-image:url('assets/img/nature/snow.webp')"></div>
-    <div class="ambient-layer" data-for="projects skills photography contact" style="background-image:url('assets/img/nature/lake.webp')"></div>
-    <div class="ambient-veil"></div>
+  <!-- Vertically Stitched Nature Backdrop (Softly feathered Pine → Snow → Lake, gentle blur) -->
+  <div class="nature-tapestry" aria-hidden="true">
+    <div class="tapestry-slice tapestry-pine"></div>
+    <div class="tapestry-slice tapestry-snow"></div>
+    <div class="tapestry-slice tapestry-lake"></div>
+    <div class="tapestry-veil"></div>
   </div>
 
   <!-- ===================== HEADER ===================== -->
@@ -115,7 +115,7 @@
       </div>
     </section>
 
-    <!-- ===================== 01 RESEARCH & PUBLICATIONS ===================== -->
+    <!-- ===================== 01 RESEARCH & PUBLICATIONS (3 FIGURES) ===================== -->
     <section class="block" id="research">
       <div class="container">
         <div class="section-head anim from-up">
@@ -236,7 +236,7 @@
 }</code>
           </div>
 
-          <!-- Extracted paper figures -->
+          <!-- First 3 Figures -->
           <div class="fig-grid">
             <figure class="fig anim from-up" data-gallery="research" data-en="Fig. 1 — Inclined rectangular plate anchors in a two-layered sand seabed and offshore mooring applications." data-vi="Hình 1 — Mô hình hình học neo tấm chữ nhật đặt nghiêng trong nền cát hai lớp và ứng dụng neo ngoài khơi.">
               <img src="assets/img/research/fig1-geometry.webp" alt="Problem geometry and offshore anchor applications" loading="lazy">
@@ -261,30 +261,6 @@
                 <span class="vi"><b>Hình 3</b> · Kiến trúc hệ thống MAS hướng dẫn tri thức</span>
               </figcaption>
             </figure>
-
-            <figure class="fig anim from-up" data-gallery="research" data-en="Fig. 4 — Multi-agent coordination workflow (Planner, Builder, Validator, OPTUM GX, Auditor)." data-vi="Hình 4 — Luồng phối hợp đa tác tử (Planner, Builder, Validator, OPTUM GX, Auditor).">
-              <img src="assets/img/research/fig4-workflow.webp" alt="Multi-agent workflow diagram" loading="lazy">
-              <figcaption>
-                <span class="en"><b>Fig. 4</b> · Multi-agent execution &amp; audit loop</span>
-                <span class="vi"><b>Hình 4</b> · Vòng lặp thực thi &amp; kiểm toán đa tác tử</span>
-              </figcaption>
-            </figure>
-
-            <figure class="fig anim from-up" data-gallery="research" data-en="Fig. 9 — Effect of soil layering and anchor inclination on 3D failure mechanisms." data-vi="Hình 9 — Ảnh hưởng của phân lớp đất và góc nghiêng bản neo đến cơ chế phá hoại 3D.">
-              <img src="assets/img/research/fig9-mechanism.webp" alt="3D failure mechanisms under varying soil layering and inclination" loading="lazy">
-              <figcaption>
-                <span class="en"><b>Fig. 9</b> · 3D failure mechanisms across soil layers</span>
-                <span class="vi"><b>Hình 9</b> · Cơ chế phá hoại 3D theo phân lớp đất</span>
-              </figcaption>
-            </figure>
-
-            <figure class="fig anim from-up" data-gallery="research" data-en="Fig. 12 — Graphical user interface of the framework: natural-language chat view and 3D results inspection." data-vi="Hình 12 — Giao diện người dùng: tương tác ngôn ngữ tự nhiên và trực quan hóa kết quả mô hình 3D.">
-              <img src="assets/img/research/fig12-gui.webp" alt="Framework graphical user interface" loading="lazy">
-              <figcaption>
-                <span class="en"><b>Fig. 12</b> · Chat &amp; 3D inspection interface</span>
-                <span class="vi"><b>Hình 12</b> · Giao diện chat &amp; trực quan hóa 3D</span>
-              </figcaption>
-            </figure>
           </div>
 
           <p class="credit">
@@ -295,7 +271,7 @@
       </div>
     </section>
 
-    <!-- ===================== 02 EDUCATION & EXPERIENCE ===================== -->
+    <!-- ===================== 02 HORIZONTAL 3-STAGE TIMELINE ===================== -->
     <section class="block" id="experience">
       <div class="container">
         <div class="section-head anim from-up">
@@ -306,69 +282,72 @@
           </h2>
         </div>
 
-        <div class="timeline-wrap">
-          <div class="timeline-card anim from-left">
-            <h3><span class="en">Experience</span><span class="vi">Kinh nghiệm làm việc</span></h3>
-            <ol class="timeline">
-              <li class="now">
-                <span class="when"><span class="en">Apr 2026 – Present</span><span class="vi">04/2026 – Hiện tại</span></span>
-                <h4><span class="en">Research Assistant</span><span class="vi">Trợ lý Nghiên cứu (Research Assistant)</span></h4>
-                <div class="where">
-                  <span class="en">Smart Computing in Civil Engineering (SCCE) Research Group · Ton Duc Thang University</span>
-                  <span class="vi">Nhóm nghiên cứu SCCE · Đại học Tôn Đức Thắng (TDTU)</span>
-                </div>
-                <ul>
-                  <li class="en">Advised by Assoc. Prof. Dr. Tan Nguyen.</li>
-                  <li class="vi">Hướng dẫn bởi PGS. TS. Tấn Nguyễn.</li>
-                  <li class="en">Develops knowledge-guided multi-agent automation pipelines and scientific computing tooling for geotechnical &amp; structural analysis.</li>
-                  <li class="vi">Phát triển hệ thống tự động hóa đa tác tử hướng dẫn tri thức và công cụ tính toán khoa học cho bài toán địa kỹ thuật &amp; kết cấu.</li>
-                </ul>
-              </li>
+        <ol class="h-timeline">
+          <!-- Stage 1: GDU (Aug 2023) -->
+          <li class="ht-stage anim from-left">
+            <span class="ht-when"><span class="en">Aug 2023 – Mar 2027 (Expected)</span><span class="vi">08/2023 – 03/2027 (Dự kiến)</span></span>
+            <span class="ht-dot" aria-hidden="true"></span>
+            <div class="ht-body">
+              <span class="ht-kicker"><span class="en">Education</span><span class="vi">Học vấn</span></span>
+              <h4><span class="en">B.Eng. in Software Engineering</span><span class="vi">Cử nhân Kỹ thuật Phần mềm</span></h4>
+              <div class="ht-where">
+                <span class="en">Gia Dinh University (GDU)</span>
+                <span class="vi">Đại học Gia Định (GDU)</span>
+              </div>
+              <ul>
+                <li class="en">GPA: <strong>3.6 / 4.0</strong>.</li>
+                <li class="vi">GPA: <strong>3.6 / 4.0</strong>.</li>
+                <li class="en">Software Design Patterns, Clean Architecture, Operating Systems, Data Structures &amp; Algorithms, Databases, and Full-Stack Web.</li>
+                <li class="vi">Mẫu thiết kế phần mềm, Kiến trúc sạch, Hệ điều hành, Cấu trúc dữ liệu &amp; Giải thuật, CSDL và Web Full-stack.</li>
+              </ul>
+            </div>
+          </li>
 
-              <li class="now">
-                <span class="when"><span class="en">Sep 2026 – Present</span><span class="vi">09/2026 – Hiện tại</span></span>
-                <h4><span class="en">Technical Maintainer</span><span class="vi">Technical Maintainer (Bảo trì Kỹ thuật Web)</span></h4>
-                <div class="where">
-                  <span class="en">Hoang Nam International Travel Co., Ltd. · <a href="https://dienbientourist.com" target="_blank" rel="noopener">dienbientourist.com</a></span>
-                  <span class="vi">Công ty TNHH Lữ hành Quốc tế Hoàng Nam · <a href="https://dienbientourist.com" target="_blank" rel="noopener">dienbientourist.com</a></span>
-                </div>
-                <ul>
-                  <li class="en">Production maintenance, Google Search Console diagnostics, crawl &amp; indexing hygiene (<code>robots.txt</code>, canonicals).</li>
-                  <li class="vi">Bảo trì website vận hành thực tế, chẩn đoán Google Search Console, tối ưu chỉ mục tìm kiếm (<code>robots.txt</code>, canonical).</li>
-                  <li class="en">HTTP 404/5xx triage, DNS/SSL monitoring, and hosting coordination.</li>
-                  <li class="vi">Xử lý lỗi HTTP 404/5xx, giám sát DNS/SSL và phối hợp vận hành hạ tầng hosting.</li>
-                </ul>
-                <div class="thumb" data-single-lightbox data-en="dienbientourist.com — Live website of Hoang Nam International Travel Co., Ltd." data-vi="dienbientourist.com — Giao diện thực tế website Công ty TNHH Lữ hành Quốc tế Hoàng Nam.">
-                  <img src="assets/img/projects/dienbientourist.webp" alt="dienbientourist.com homepage" loading="lazy">
-                </div>
-              </li>
-            </ol>
-          </div>
+          <!-- Stage 2: SCCE Lab (Apr 2026) -->
+          <li class="ht-stage anim from-up">
+            <span class="ht-when"><span class="en">Apr 2026 – Present</span><span class="vi">04/2026 – Hiện tại</span></span>
+            <span class="ht-dot" aria-hidden="true"></span>
+            <div class="ht-body">
+              <span class="ht-kicker"><span class="en">Research</span><span class="vi">Nghiên cứu</span></span>
+              <h4><span class="en">Research Assistant</span><span class="vi">Trợ lý Nghiên cứu</span></h4>
+              <div class="ht-where">
+                <span class="en">SCCE Research Group · Ton Duc Thang University</span>
+                <span class="vi">Nhóm nghiên cứu SCCE · Đại học Tôn Đức Thắng</span>
+              </div>
+              <ul>
+                <li class="en">Advised by Assoc. Prof. Dr. Tan Nguyen.</li>
+                <li class="vi">Hướng dẫn bởi PGS. TS. Tấn Nguyễn.</li>
+                <li class="en">Knowledge-guided multi-agent automation pipelines and scientific computing tooling for geotechnical &amp; structural analysis.</li>
+                <li class="vi">Phát triển hệ thống tự động hóa đa tác tử hướng dẫn tri thức và công cụ tính toán khoa học cho địa kỹ thuật &amp; kết cấu.</li>
+              </ul>
+            </div>
+          </li>
 
-          <div class="timeline-card anim from-right">
-            <h3><span class="en">Education</span><span class="vi">Học vấn</span></h3>
-            <ol class="timeline">
-              <li class="now">
-                <span class="when"><span class="en">Aug 2023 – Mar 2027 (Expected)</span><span class="vi">08/2023 – 03/2027 (Dự kiến)</span></span>
-                <h4><span class="en">B.Eng. in Software Engineering</span><span class="vi">Cử nhân Kỹ thuật Phần mềm</span></h4>
-                <div class="where">
-                  <span class="en">Gia Dinh University (GDU)</span>
-                  <span class="vi">Đại học Gia Định (GDU)</span>
-                </div>
-                <ul>
-                  <li class="en">GPA: <strong>3.6 / 4.0</strong>.</li>
-                  <li class="vi">GPA: <strong>3.6 / 4.0</strong>.</li>
-                  <li class="en">Focus: Software Design Patterns, Clean Architecture, Operating Systems, Data Structures &amp; Algorithms, Database Systems, and Full-Stack Web Engineering.</li>
-                  <li class="vi">Trọng tâm: Mẫu thiết kế phần mềm, Kiến trúc sạch, Hệ điều hành, Cấu trúc dữ liệu &amp; Giải thuật, Cơ sở dữ liệu và Phát triển Web Full-stack.</li>
-                </ul>
-              </li>
-            </ol>
-          </div>
-        </div>
+          <!-- Stage 3: Hoang Nam Travel (Sep 2026) -->
+          <li class="ht-stage anim from-right">
+            <span class="ht-when"><span class="en">Sep 2026 – Present</span><span class="vi">09/2026 – Hiện tại</span></span>
+            <span class="ht-dot" aria-hidden="true"></span>
+            <div class="ht-body">
+              <span class="ht-kicker"><span class="en">Operations</span><span class="vi">Vận hành Web</span></span>
+              <h4><span class="en">Technical Maintainer</span><span class="vi">Technical Maintainer</span></h4>
+              <div class="ht-where">
+                <span class="en">Hoang Nam Int'l Travel · <a href="https://dienbientourist.com" target="_blank" rel="noopener">dienbientourist.com</a></span>
+                <span class="vi">Lữ hành Quốc tế Hoàng Nam · <a href="https://dienbientourist.com" target="_blank" rel="noopener">dienbientourist.com</a></span>
+              </div>
+              <ul>
+                <li class="en">Google Search Console diagnostics, crawl/indexing hygiene (<code>robots.txt</code>, canonicals), HTTP 404/5xx triage, DNS/SSL &amp; hosting coordination.</li>
+                <li class="vi">Chẩn đoán Google Search Console, tối ưu chỉ mục (<code>robots.txt</code>, canonical), xử lý HTTP 404/5xx và vận hành DNS/SSL/hosting.</li>
+              </ul>
+              <div class="ht-thumb" data-single-lightbox data-en="dienbientourist.com — Live website of Hoang Nam International Travel Co., Ltd." data-vi="dienbientourist.com — Giao diện thực tế website Công ty TNHH Lữ hành Quốc tế Hoàng Nam.">
+                <img src="assets/img/projects/dienbientourist.webp" alt="dienbientourist.com homepage" loading="lazy">
+              </div>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ===================== 03 PROJECTS (TRUE 100% FULL-WIDTH EDGE-TO-EDGE BANNER) ===================== -->
+    <!-- ===================== 03 PROJECTS (TRUE FULL-WIDTH, LIGHT/DARK HARMONIZED) ===================== -->
     <section class="block projects-section" id="projects">
       <div class="container-wide">
         <div class="section-head anim from-up">
@@ -572,7 +551,6 @@
           </article>
         </div>
 
-        <!-- Edge prev/next arrows & bottom-center pagination dots -->
         <button class="car-arrow" id="car-prev" type="button" aria-label="Previous project">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
         </button>
@@ -583,7 +561,7 @@
       </div>
     </section>
 
-    <!-- ===================== 04 SKILLS ===================== -->
+    <!-- ===================== 04 SKILLS & BRAND-COLORED TECH STACK ===================== -->
     <section class="block" id="skills">
       <div class="container">
         <div class="section-head anim from-up">
@@ -595,6 +573,7 @@
         </div>
 
         <div class="skills">
+          <!-- Languages -->
           <div class="skill-card anim from-left">
             <h3>
               <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></i>
@@ -602,10 +581,46 @@
               <span class="vi">Ngôn ngữ Lập trình</span>
             </h3>
             <div class="chips">
-              <span>Python</span><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>C</span><span>x86 Assembly</span><span>SQL</span>
+              <span class="tech-chip" style="--c:#3670A0">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.9 2C7.8 2 8 3.8 8 3.8V6h4v.7H6.2S3 6.3 3 10.6c0 4.3 2.8 4.1 2.8 4.1h1.7v-2s-.1-2.8 2.8-2.8h4.8s2.7.1 2.7-2.6V4.6S18.2 2 11.9 2zM9.4 3.6a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm2.7 18.4c4.1 0 3.9-1.8 3.9-1.8V18h-4v-.7h5.8s3.2.4 3.2-3.9c0-4.3-2.8-4.1-2.8-4.1h-1.7v2s.1 2.8-2.8 2.8H8.9S6.2 14 6.2 16.7v2.7S5.8 22 12.1 22zm2.5-1.6a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg></span>
+                Python
+              </span>
+              <span class="tech-chip" style="--c:#ED8B00">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM6 2v3M10 2v3M14 2v3"/></svg></span>
+                Java
+              </span>
+              <span class="tech-chip" style="--c:#3178C6">
+                <span class="t-ico">TS</span>
+                TypeScript
+              </span>
+              <span class="tech-chip" style="--c:#F7DF1E;--ic:#18191d">
+                <span class="t-ico">JS</span>
+                JavaScript
+              </span>
+              <span class="tech-chip" style="--c:#00599C">
+                <span class="t-ico">C</span>
+                C / C++
+              </span>
+              <span class="tech-chip" style="--c:#239120">
+                <span class="t-ico">C#</span>
+                C#
+              </span>
+              <span class="tech-chip" style="--c:#6E4C13">
+                <span class="t-ico">86</span>
+                x86 Assembly
+              </span>
+              <span class="tech-chip" style="--c:#E34F26">
+                <span class="t-ico">5</span>
+                HTML5 / CSS3
+              </span>
+              <span class="tech-chip" style="--c:#00758F">
+                <span class="t-ico">DB</span>
+                SQL
+              </span>
             </div>
           </div>
 
+          <!-- Frameworks & Architecture -->
           <div class="skill-card anim from-up">
             <h3>
               <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i>
@@ -613,10 +628,46 @@
               <span class="vi">Framework &amp; Kiến trúc</span>
             </h3>
             <div class="chips">
-              <span>Spring Boot</span><span>Next.js</span><span>React</span><span>Vue 3</span><span>Node.js / Express</span><span>TailwindCSS</span><span>Clean Architecture</span><span>Design Patterns</span><span>REST APIs</span>
+              <span class="tech-chip" style="--c:#6DB33F">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 3.2c-.5 1.1-1.2 2-2.1 2.7A9.7 9.7 0 0 0 12 3.7a9.8 9.8 0 0 0-7.7 15.8l.4.5a9.8 9.8 0 0 0 15.8-7.7c0-3.3-.6-6.5-.2-9.1zM8.3 18.6a1.1 1.1 0 1 1 1.1-1.1 1.1 1.1 0 0 1-1.1 1.1zm9.2-3.4c-2.6 3.5-8.2 2.3-11.7 2.5 0 0-.6.1-1.2.1l.4-.2c2.1-.7 3.1-.8 4.4-1.5 2.4-1.2 4.8-3.8 5.9-6.6-1.8 2.7-4.6 5-7.2 5.9-1.7.7-4.9 1.3-4.9 1.3l-.1-.1c-2.1-1-2.2-5.7 1.7-7.2 1.7-.6 3.3-.3 5.2-.7 1.9-.5 4.2-1.9 5.1-3.8 1 3 2.5 7.7 2.4 10.3z"/></svg></span>
+                Spring Boot
+              </span>
+              <span class="tech-chip" style="--c:#18191d">
+                <span class="t-ico">N</span>
+                Next.js
+              </span>
+              <span class="tech-chip" style="--c:#149ECA">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg></span>
+                React
+              </span>
+              <span class="tech-chip" style="--c:#42B883">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h4l6 10.4L18 4h4L12 21 2 4zm5.5 0h3.3L12 6.2 13.2 4h3.3L12 11.8 7.5 4z"/></svg></span>
+                Vue 3
+              </span>
+              <span class="tech-chip" style="--c:#339933">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.8 8 12 11.7 5.2 8 12 4.3z"/></svg></span>
+                Node.js / Express
+              </span>
+              <span class="tech-chip" style="--c:#343a40">
+                <span class="t-ico">Fl</span>
+                Flask
+              </span>
+              <span class="tech-chip" style="--c:#06B6D4">
+                <span class="t-ico">TW</span>
+                TailwindCSS
+              </span>
+              <span class="tech-chip" style="--c:#7C3AED">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+                Clean Architecture
+              </span>
+              <span class="tech-chip" style="--c:#D97706">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+                Design Patterns
+              </span>
             </div>
           </div>
 
+          <!-- Databases, Testing & Ops -->
           <div class="skill-card anim from-right">
             <h3>
               <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i>
@@ -624,7 +675,42 @@
               <span class="vi">CSDL, Kiểm thử &amp; Vận hành</span>
             </h3>
             <div class="chips">
-              <span>MS SQL Server</span><span>MySQL</span><span>Git &amp; GitHub</span><span>Docker</span><span>JUnit 5</span><span>Vitest</span><span>QEMU / GDB</span><span>Google Search Console</span>
+              <span class="tech-chip" style="--c:#CC2927">
+                <span class="t-ico">MS</span>
+                SQL Server
+              </span>
+              <span class="tech-chip" style="--c:#4479A1">
+                <span class="t-ico">My</span>
+                MySQL
+              </span>
+              <span class="tech-chip" style="--c:#13AA52">
+                <span class="t-ico">M</span>
+                MongoDB
+              </span>
+              <span class="tech-chip" style="--c:#F05032">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8.5V18M18 8.5v7M6 12c0 3 4 4 9.5 4"/></svg></span>
+                Git / GitHub
+              </span>
+              <span class="tech-chip" style="--c:#0DB7ED">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6h2v2h-2V6zm-3 0h2v2h-2V6zm-3 3h2v2H7V9zm3 0h2v2h-2V9zm3 0h2v2h-2V9zm3 0h2v2h-2V9zM3 13h15.5c1.1 0 2-.5 2.5-1.3-.8-.5-1.9-.6-2.8-.2-.2-1-.9-1.7-1.7-2.1-.6.9-.8 2.2-.4 3.1H3c-.1 3.7 2.5 6.5 6.9 6.5 4.8 0 8.2-2.4 9.6-6.2"/></svg></span>
+                Docker
+              </span>
+              <span class="tech-chip" style="--c:#25A162">
+                <span class="t-ico">J5</span>
+                JUnit 5
+              </span>
+              <span class="tech-chip" style="--c:#6E9F18">
+                <span class="t-ico">Vt</span>
+                Vitest
+              </span>
+              <span class="tech-chip" style="--c:#FF6600">
+                <span class="t-ico">Q</span>
+                QEMU / GDB
+              </span>
+              <span class="tech-chip" style="--c:#4285F4">
+                <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                Search Console
+              </span>
             </div>
           </div>
         </div>

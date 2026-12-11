@@ -47,20 +47,12 @@
     });
   }
 
-  /* ---------- Active section spy & ambient nature crossfade ---------- */
+  /* ---------- Active section spy ---------- */
   const sections = [...document.querySelectorAll('main section[id]')];
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-  const ambientLayers = [...document.querySelectorAll('.ambient-layer[data-for]')];
 
   function activateSection(id) {
     navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-    let matched = false;
-    ambientLayers.forEach(layer => {
-      const on = (layer.dataset.for || '').split(' ').includes(id);
-      layer.classList.toggle('active', on);
-      if (on) matched = true;
-    });
-    if (!matched && ambientLayers[0]) ambientLayers[0].classList.add('active');
   }
 
   if ('IntersectionObserver' in window && sections.length) {
@@ -73,9 +65,10 @@
   }
   activateSection('about');
 
-  /* ---------- Scroll-linked continuous parallax (rAF) ---------- */
+  /* ---------- Scroll-linked continuous parallax on stitched nature tapestry (rAF) ---------- */
   const progressBar = document.getElementById('scroll-progress');
   const portrait = document.querySelector('.portrait');
+  const rootStyle = document.documentElement.style;
 
   let ticking = false;
   function onScrollFrame() {
@@ -90,12 +83,14 @@
 
     if (reducedMotion) return;
 
-    document.documentElement.style.setProperty('--bg-shift', `${((pct - 0.5) * -110).toFixed(1)}px`);
+    // Gentle parallax drift across the 3 vertically stitched nature slices
+    rootStyle.setProperty('--p1', `${(pct * 90).toFixed(1)}px`);
+    rootStyle.setProperty('--p2', `${((pct - 0.5) * 110).toFixed(1)}px`);
+    rootStyle.setProperty('--p3', `${((pct - 1) * 90).toFixed(1)}px`);
 
     if (portrait && y < vh * 1.4) {
       const p = Math.min(1, y / vh);
       portrait.style.transform = `translate3d(0, ${(p * -22).toFixed(1)}px, 0)`;
-      portrait.style.setProperty('--frame-parallax', `${(p * 20).toFixed(1)}px`);
     }
   }
 
