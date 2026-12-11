@@ -33,12 +33,11 @@
   <!-- Scroll Progress Hairline -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Fixed 4K Nature Ambient Backdrop (cross-fades gently as you scroll) -->
+  <!-- Pure Nature Scenery Behind All Content (Pine Forest → Snow Peaks → Alpine Lake) -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-layer active" data-for="about" style="background-image:url('assets/img/nature/pine.webp')"></div>
     <div class="ambient-layer" data-for="research experience" style="background-image:url('assets/img/nature/snow.webp')"></div>
-    <div class="ambient-layer" data-for="projects skills" style="background-image:url('assets/img/nature/lake.webp')"></div>
-    <div class="ambient-layer" data-for="photography contact" style="background-image:url('assets/img/photography/lunar-02.webp')"></div>
+    <div class="ambient-layer" data-for="projects skills photography contact" style="background-image:url('assets/img/nature/lake.webp')"></div>
     <div class="ambient-veil"></div>
   </div>
 
@@ -73,11 +72,8 @@
   <main id="main">
     <!-- ===================== HERO / ABOUT ===================== -->
     <section class="hero" id="about">
-      <div class="hero-art" aria-hidden="true">
-        <img src="assets/img/nature/pine.webp" alt="">
-      </div>
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <div class="eyebrow">
             <span class="en">Ho Chi Minh City, Vietnam</span>
             <span class="vi">TP. Hồ Chí Minh, Việt Nam</span>
@@ -311,7 +307,7 @@
         </div>
 
         <div class="timeline-wrap">
-          <div class="anim from-left">
+          <div class="timeline-card anim from-left">
             <h3><span class="en">Experience</span><span class="vi">Kinh nghiệm làm việc</span></h3>
             <ol class="timeline">
               <li class="now">
@@ -349,7 +345,7 @@
             </ol>
           </div>
 
-          <div class="anim from-right">
+          <div class="timeline-card anim from-right">
             <h3><span class="en">Education</span><span class="vi">Học vấn</span></h3>
             <ol class="timeline">
               <li class="now">
@@ -372,19 +368,8 @@
       </div>
     </section>
 
-    <!-- ===================== FULL-BLEED NATURE PANORAMA 1 (SNOW PEAKS) ===================== -->
-    <div class="pano-band" aria-hidden="true">
-      <img src="assets/img/nature/snow.webp" alt="" loading="lazy">
-      <div class="pano-caption">
-        <small class="en">Architecture &amp; Systems</small>
-        <small class="vi">Kiến trúc &amp; Hệ thống</small>
-        <p class="en">Clear abstractions. Verifiable execution.</p>
-        <p class="vi">Trừu tượng rõ ràng. Thực thi có kiểm chứng.</p>
-      </div>
-    </div>
-
-    <!-- ===================== 03 PROJECTS (FULL-WIDTH AUTO-SLIDING BANNER) ===================== -->
-    <section class="block no-top projects-section" id="projects">
+    <!-- ===================== 03 PROJECTS (TRUE 100% FULL-WIDTH EDGE-TO-EDGE BANNER) ===================== -->
+    <section class="block projects-section" id="projects">
       <div class="container-wide">
         <div class="section-head anim from-up">
           <h2>
@@ -406,21 +391,22 @@
       <div class="carousel-shell anim from-up" id="projects-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Projects showcase">
         <div class="carousel-track" id="carousel-track">
           <!-- Slide 1: JSB-MotorbikeShop -->
-          <article class="carousel-slide" data-cat="web">
-            <div class="slide-card">
-              <div class="slide-media" data-gallery="motorbike" data-index="0">
-                <img src="assets/img/motorbike/home.webp" alt="JSB-MotorbikeShop storefront interface" loading="lazy">
-                <span class="count">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                  <span class="en">10 slides · UI + Architecture</span>
-                  <span class="vi">10 ảnh · Giao diện + Sơ đồ</span>
-                </span>
-              </div>
-              <div class="slide-body">
+          <article class="carousel-slide is-active" data-cat="web">
+            <div class="slide-bg" data-gallery="motorbike" data-index="0">
+              <img class="bg-cover" src="assets/img/motorbike/home.webp" alt="JSB-MotorbikeShop storefront" loading="lazy">
+            </div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+            <button class="slide-badge" type="button" data-gallery="motorbike" data-index="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <span class="en">10 slides · UI + Architecture</span>
+              <span class="vi">10 ảnh · Giao diện + Sơ đồ</span>
+            </button>
+            <div class="slide-overlay">
+              <div class="slide-copy">
                 <div class="project-kicker"><span class="en">Clean Architecture &amp; Design Patterns</span><span class="vi">Clean Architecture &amp; Design Patterns</span></div>
                 <h3>JSB-MotorbikeShop</h3>
                 <p class="en">
-                  Full-stack motorbike &amp; accessories commerce platform built with strict 4-layer Clean Architecture (<code>Infrastructure → Adapters → Business → Domain</code>) demonstrating enterprise design patterns in Java.
+                  Full-stack motorbike &amp; accessories commerce platform built with strict 4-layer Clean Architecture (<code>Infrastructure → Adapters → Business → Domain</code>) demonstrating maintainable enterprise design patterns in Java.
                 </p>
                 <p class="vi">
                   Hệ thống thương mại điện tử xe máy &amp; phụ kiện thiết kế theo Clean Architecture 4 lớp (<code>Infrastructure → Adapters → Business → Domain</code>), minh họa các mẫu thiết kế phần mềm trong Java.
@@ -435,17 +421,15 @@
                   <span>Java 17</span><span>Spring Boot 3.5</span><span>Spring Security</span><span>SQL Server</span><span>JUnit 5</span>
                 </div>
                 <div class="project-links">
-                  <a href="https://github.com/hayamij/JSB-MotorbikeShop" target="_blank" rel="noopener">
+                  <a class="cta-white" href="https://github.com/hayamij/JSB-MotorbikeShop" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
                     <span>GitHub</span>
                   </a>
                   <a href="#projects" data-gallery="motorbike" data-index="1">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
                     <span class="en">Architecture Diagram</span>
                     <span class="vi">Sơ đồ kiến trúc</span>
                   </a>
                   <a href="#projects" data-gallery="motorbike" data-index="5">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                     <span class="en">9 Screenshots</span>
                     <span class="vi">9 ảnh giao diện</span>
                   </a>
@@ -456,12 +440,14 @@
 
           <!-- Slide 2: tetOS -->
           <article class="carousel-slide" data-cat="systems">
-            <div class="slide-card">
-              <div class="slide-media dark-shot" data-gallery="tetos" data-index="0">
-                <img src="assets/img/projects/tetos-cli.webp" alt="tetOS 32-bit x86 kernel and shell running in QEMU" loading="lazy">
-                <span class="count">QEMU · Bare-Metal x86</span>
-              </div>
-              <div class="slide-body">
+            <div class="slide-bg diagram-mode dark-cli" data-gallery="tetos" data-index="0">
+              <img class="bg-cover" src="assets/img/projects/tetos-cli.webp" alt="" loading="lazy">
+              <img class="bg-sharp" src="assets/img/projects/tetos-cli.webp" alt="tetOS 32-bit x86 kernel and shell running in QEMU" loading="lazy">
+            </div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+            <button class="slide-badge" type="button" data-gallery="tetos" data-index="0">QEMU · Bare-Metal x86</button>
+            <div class="slide-overlay">
+              <div class="slide-copy">
                 <div class="project-kicker"><span class="en">Operating Systems · From Scratch</span><span class="vi">Lập trình Hệ điều hành · Từ con số 0</span></div>
                 <h3>tetOS</h3>
                 <p class="en">
@@ -474,7 +460,7 @@
                   <span>C</span><span>x86 Assembly</span><span>NASM</span><span>QEMU</span><span>GDB</span><span>Make</span>
                 </div>
                 <div class="project-links">
-                  <a href="https://github.com/hayamij/tetOS" target="_blank" rel="noopener">
+                  <a class="cta-white" href="https://github.com/hayamij/tetOS" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
                     <span>GitHub</span>
                   </a>
@@ -485,15 +471,16 @@
 
           <!-- Slide 3: HayaHub -->
           <article class="carousel-slide" data-cat="web">
-            <div class="slide-card">
-              <div class="slide-media" data-gallery="hayahub" data-index="0">
-                <img src="assets/img/projects/hayahub-dashboard1.webp" alt="HayaHub personal management dashboard" loading="lazy">
-                <span class="count">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                  <span>6 views</span>
-                </span>
-              </div>
-              <div class="slide-body">
+            <div class="slide-bg" data-gallery="hayahub" data-index="0">
+              <img class="bg-cover" src="assets/img/projects/hayahub-dashboard1.webp" alt="HayaHub personal management dashboard" loading="lazy">
+            </div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+            <button class="slide-badge" type="button" data-gallery="hayahub" data-index="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <span>6 views</span>
+            </button>
+            <div class="slide-overlay">
+              <div class="slide-copy">
                 <div class="project-kicker"><span class="en">Full-Stack Web · Monorepo &amp; DDD</span><span class="vi">Web Full-Stack · Monorepo &amp; DDD</span></div>
                 <h3>HayaHub</h3>
                 <p class="en">
@@ -506,7 +493,7 @@
                   <span>Next.js 15</span><span>React 18</span><span>TypeScript</span><span>TailwindCSS</span><span>Turborepo</span><span>Vitest</span>
                 </div>
                 <div class="project-links">
-                  <a href="https://haya-hub-web.vercel.app" target="_blank" rel="noopener">
+                  <a class="cta-white" href="https://haya-hub-web.vercel.app" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                     <span class="en">Live Demo</span><span class="vi">Xem trực tiếp</span>
                   </a>
@@ -521,12 +508,14 @@
 
           <!-- Slide 4: Hospital Management System -->
           <article class="carousel-slide" data-cat="web">
-            <div class="slide-card">
-              <div class="slide-media contain-shot" data-single-lightbox data-src="assets/img/hms-arch.svg" data-en="Hospital Management System — Full-stack Clean Architecture across 4 user roles (Vue 3 + Express 5 + MS SQL Server)." data-vi="Hệ thống Quản lý Bệnh viện — Kiến trúc Clean Architecture cho 4 vai trò (Vue 3 + Express 5 + MS SQL Server).">
-                <img src="assets/img/hms-arch.svg" alt="Hospital Management System Clean Architecture diagram" loading="lazy">
-                <span class="count">52 Use Cases · 138 Tests</span>
-              </div>
-              <div class="slide-body">
+            <div class="slide-bg diagram-mode light-svg" data-single-lightbox data-src="assets/img/hms-arch.svg" data-en="Hospital Management System — Full-stack Clean Architecture across 4 user roles (Vue 3 + Express 5 + MS SQL Server)." data-vi="Hệ thống Quản lý Bệnh viện — Kiến trúc Clean Architecture cho 4 vai trò (Vue 3 + Express 5 + MS SQL Server).">
+              <img class="bg-cover" src="assets/img/hms-arch.svg" alt="" loading="lazy">
+              <img class="bg-sharp" src="assets/img/hms-arch.svg" alt="Hospital Management System Clean Architecture diagram" loading="lazy">
+            </div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+            <button class="slide-badge" type="button" data-single-lightbox data-src="assets/img/hms-arch.svg" data-en="Hospital Management System — Full-stack Clean Architecture across 4 user roles." data-vi="Hệ thống Quản lý Bệnh viện — Kiến trúc Clean Architecture cho 4 vai trò.">52 Use Cases · 138 Tests</button>
+            <div class="slide-overlay">
+              <div class="slide-copy">
                 <div class="project-kicker"><span class="en">Full-Stack Web · Role-Based Portal</span><span class="vi">Web Full-Stack · Đa phân quyền</span></div>
                 <h3>Hospital Management System</h3>
                 <p class="en">
@@ -539,7 +528,7 @@
                   <span>Vue 3</span><span>Pinia</span><span>Node.js</span><span>Express 5</span><span>SQL Server</span><span>Vitest</span>
                 </div>
                 <div class="project-links">
-                  <a href="https://github.com/hayamij/Hospital-Management-System" target="_blank" rel="noopener">
+                  <a class="cta-white" href="https://github.com/hayamij/Hospital-Management-System" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
                     <span>GitHub</span>
                   </a>
@@ -550,12 +539,13 @@
 
           <!-- Slide 5: Little Roses Foundation Web -->
           <article class="carousel-slide" data-cat="web">
-            <div class="slide-card">
-              <div class="slide-media" data-single-lightbox data-en="Little Roses Foundation Web — Responsive charity portal deployed on Vercel." data-vi="Website Quỹ Bông Hồng Nhỏ — Cổng thông tin thiện nguyện triển khai trên Vercel.">
-                <img src="assets/img/projects/lrfoundation-live.webp" alt="Little Roses Foundation website screenshot" loading="lazy">
-                <span class="count">Live · Vercel</span>
-              </div>
-              <div class="slide-body">
+            <div class="slide-bg" data-single-lightbox data-src="assets/img/projects/lrfoundation-live.webp" data-en="Little Roses Foundation Web — Responsive charity portal deployed on Vercel." data-vi="Website Quỹ Bông Hồng Nhỏ — Cổng thông tin thiện nguyện triển khai trên Vercel.">
+              <img class="bg-cover" src="assets/img/projects/lrfoundation-live.webp" alt="Little Roses Foundation website screenshot" loading="lazy">
+            </div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+            <button class="slide-badge" type="button" data-single-lightbox data-src="assets/img/projects/lrfoundation-live.webp" data-en="Little Roses Foundation Web — Live deployment on Vercel." data-vi="Website Quỹ Bông Hồng Nhỏ — Bản triển khai trên Vercel.">Live · Vercel</button>
+            <div class="slide-overlay">
+              <div class="slide-copy">
                 <div class="project-kicker"><span class="en">Web Design Contest · Frontend</span><span class="vi">Cuộc thi Thiết kế Web · Frontend</span></div>
                 <h3>Little Roses Foundation Web</h3>
                 <p class="en">
@@ -568,7 +558,7 @@
                   <span>React</span><span>TypeScript</span><span>Vite</span><span>Responsive UI</span>
                 </div>
                 <div class="project-links">
-                  <a href="https://lr-foundation-web.vercel.app" target="_blank" rel="noopener">
+                  <a class="cta-white" href="https://lr-foundation-web.vercel.app" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                     <span class="en">Live Site</span><span class="vi">Xem trang web</span>
                   </a>
@@ -582,16 +572,14 @@
           </article>
         </div>
 
-        <!-- Banner arrows & pagination dots -->
-        <div class="carousel-footer">
-          <button class="car-arrow" id="car-prev" type="button" aria-label="Previous project">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-          </button>
-          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Project pages"></div>
-          <button class="car-arrow" id="car-next" type="button" aria-label="Next project">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-        </div>
+        <!-- Edge prev/next arrows & bottom-center pagination dots -->
+        <button class="car-arrow" id="car-prev" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="car-arrow" id="car-next" type="button" aria-label="Next project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="carousel-dots-bar" id="carousel-dots" role="tablist" aria-label="Project pages"></div>
       </div>
     </section>
 
@@ -648,19 +636,8 @@
       </div>
     </section>
 
-    <!-- ===================== FULL-BLEED NATURE PANORAMA 2 (ALPINE LAKE) ===================== -->
-    <div class="pano-band" aria-hidden="true">
-      <img src="assets/img/nature/lake.webp" alt="" loading="lazy">
-      <div class="pano-caption">
-        <small class="en">Through the Lens</small>
-        <small class="vi">Qua ống kính</small>
-        <p class="en">Light, atmosphere &amp; stillness.</p>
-        <p class="vi">Ánh sáng, bầu không khí &amp; khoảnh khắc.</p>
-      </div>
-    </div>
-
     <!-- ===================== 05 PHOTOGRAPHY GALLERY (FULL-WIDTH) ===================== -->
-    <section class="block no-top" id="photography">
+    <section class="block" id="photography">
       <div class="container-wide">
         <div class="section-head anim from-up">
           <h2>
@@ -746,7 +723,7 @@
     <!-- ===================== 06 CONTACT ===================== -->
     <section class="block" id="contact">
       <div class="container contact">
-        <div class="anim from-left">
+        <div class="contact-panel anim from-left">
           <div class="eyebrow">
             <span class="en">06 · Contact</span>
             <span class="vi">06 · Liên hệ</span>

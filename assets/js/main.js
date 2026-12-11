@@ -75,9 +75,7 @@
 
   /* ---------- Scroll-linked continuous parallax (rAF) ---------- */
   const progressBar = document.getElementById('scroll-progress');
-  const heroArtImg = document.querySelector('.hero-art img');
   const portrait = document.querySelector('.portrait');
-  const panoBands = [...document.querySelectorAll('.pano-band')];
 
   let ticking = false;
   function onScrollFrame() {
@@ -92,25 +90,13 @@
 
     if (reducedMotion) return;
 
-    document.documentElement.style.setProperty('--bg-shift', `${((pct - 0.5) * -90).toFixed(1)}px`);
+    document.documentElement.style.setProperty('--bg-shift', `${((pct - 0.5) * -110).toFixed(1)}px`);
 
-    if (heroArtImg && y < vh * 1.4) {
-      heroArtImg.style.setProperty('--hero-parallax', `${(y * 0.24).toFixed(1)}px`);
-    }
     if (portrait && y < vh * 1.4) {
       const p = Math.min(1, y / vh);
       portrait.style.transform = `translate3d(0, ${(p * -22).toFixed(1)}px, 0)`;
       portrait.style.setProperty('--frame-parallax', `${(p * 20).toFixed(1)}px`);
     }
-
-    panoBands.forEach((band, idx) => {
-      const r = band.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      const norm = (r.top + r.height * 0.5 - vh * 0.5) / vh;
-      band.style.setProperty('--pano-y', `${(norm * -64).toFixed(1)}px`);
-      const dir = idx % 2 === 0 ? 1 : -1;
-      band.style.setProperty('--pano-x', `${(norm * 38 * dir).toFixed(1)}px`);
-    });
   }
 
   function scheduleScrollFrame() {
@@ -210,8 +196,8 @@
   function updateCarouselUI() {
     if (!track || !visibleSlides.length) return;
     track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+    visibleSlides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
     if (slideNumEl) slideNumEl.textContent = `${pad2(currentSlide + 1)} / ${pad2(visibleSlides.length)}`;
-    // Rebuild active dot to cleanly restart its CSS progress animation
     buildDots();
     const multi = visibleSlides.length > 1;
     if (prevBtn) prevBtn.style.visibility = multi ? 'visible' : 'hidden';
