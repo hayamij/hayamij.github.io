@@ -19,7 +19,6 @@
       try {
         const t = localStorage.getItem('theme');
         if (t === 'dark' || t === 'light') h.dataset.theme = t;
-        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) h.dataset.theme = 'dark';
         const l = localStorage.getItem('lang');
         if (l === 'vi' || l === 'en') { h.dataset.lang = l; h.lang = l; }
       } catch {}
@@ -369,8 +368,39 @@
 
       <div class="carousel-shell anim from-up" id="projects-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Projects showcase">
         <div class="carousel-track" id="carousel-track">
-          <!-- Slide 1: JSB-MotorbikeShop -->
-          <article class="carousel-slide is-active" data-cat="web">
+          <!-- Slide 1: tetOS -->
+          <article class="carousel-slide is-active" data-cat="systems">
+            <div class="slide-bg diagram-mode dark-cli" data-gallery="tetos" data-index="0">
+              <img class="bg-cover" src="assets/img/projects/tetos-cli.webp" alt="" loading="lazy">
+              <img class="bg-sharp" src="assets/img/projects/tetos-cli.webp" alt="tetOS 32-bit x86 kernel and shell running in QEMU" loading="lazy">
+            </div>
+            <div class="slide-scrim" aria-hidden="true"></div>
+            <button class="slide-badge" type="button" data-gallery="tetos" data-index="0">QEMU · Bare-Metal x86</button>
+            <div class="slide-overlay">
+              <div class="slide-copy">
+                <div class="project-kicker"><span class="en">Operating Systems · From Scratch</span><span class="vi">Lập trình Hệ điều hành · Từ con số 0</span></div>
+                <h3>tetOS</h3>
+                <p class="en">
+                  A bare-metal 32-bit x86 operating system written from scratch in NASM Assembly and C. Boots directly in QEMU with a custom bootloader, protected-mode kernel, GDT/IDT/ISR interrupt handling, PMM &amp; VMM paging, heap allocator, ATA disk &amp; <code>tetFS</code> filesystem, PS/2 keyboard driver, VGA text display, and an interactive shell.
+                </p>
+                <p class="vi">
+                  Hệ điều hành x86 32-bit viết từ con số 0 bằng Assembly (NASM) và C. Tự khởi động trên QEMU với bootloader tự viết, kernel protected mode, xử lý ngắt GDT/IDT/ISR, quản lý bộ nhớ PMM/VMM paging, cấp phát heap, đọc đĩa ATA &amp; hệ thống tệp <code>tetFS</code>, driver bàn phím PS/2, chế độ văn bản VGA và shell tương tác.
+                </p>
+                <div class="stack">
+                  <span>C</span><span>x86 Assembly</span><span>NASM</span><span>QEMU</span><span>GDB</span><span>Make</span>
+                </div>
+                <div class="project-links">
+                  <a class="cta-white" href="https://github.com/hayamij/tetOS" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2: JSB-MotorbikeShop -->
+          <article class="carousel-slide" data-cat="web">
             <div class="slide-bg" data-gallery="motorbike" data-index="0">
               <img class="bg-cover" src="assets/img/motorbike/home.webp" alt="JSB-MotorbikeShop storefront" loading="lazy">
             </div>
@@ -411,37 +441,6 @@
                   <a href="#projects" data-gallery="motorbike" data-index="5">
                     <span class="en">9 Screenshots</span>
                     <span class="vi">9 ảnh giao diện</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 2: tetOS -->
-          <article class="carousel-slide" data-cat="systems">
-            <div class="slide-bg diagram-mode dark-cli" data-gallery="tetos" data-index="0">
-              <img class="bg-cover" src="assets/img/projects/tetos-cli.webp" alt="" loading="lazy">
-              <img class="bg-sharp" src="assets/img/projects/tetos-cli.webp" alt="tetOS 32-bit x86 kernel and shell running in QEMU" loading="lazy">
-            </div>
-            <div class="slide-scrim" aria-hidden="true"></div>
-            <button class="slide-badge" type="button" data-gallery="tetos" data-index="0">QEMU · Bare-Metal x86</button>
-            <div class="slide-overlay">
-              <div class="slide-copy">
-                <div class="project-kicker"><span class="en">Operating Systems · From Scratch</span><span class="vi">Lập trình Hệ điều hành · Từ con số 0</span></div>
-                <h3>tetOS</h3>
-                <p class="en">
-                  A bare-metal 32-bit x86 operating system written from scratch in NASM Assembly and C. Boots directly in QEMU with a custom bootloader, protected-mode kernel, GDT/IDT/ISR interrupt handling, PMM &amp; VMM paging, heap allocator, ATA disk &amp; <code>tetFS</code> filesystem, PS/2 keyboard driver, VGA text display, and an interactive shell.
-                </p>
-                <p class="vi">
-                  Hệ điều hành x86 32-bit viết từ con số 0 bằng Assembly (NASM) và C. Tự khởi động trên QEMU với bootloader tự viết, kernel protected mode, xử lý ngắt GDT/IDT/ISR, quản lý bộ nhớ PMM/VMM paging, cấp phát heap, đọc đĩa ATA &amp; hệ thống tệp <code>tetFS</code>, driver bàn phím PS/2, chế độ văn bản VGA và shell tương tác.
-                </p>
-                <div class="stack">
-                  <span>C</span><span>x86 Assembly</span><span>NASM</span><span>QEMU</span><span>GDB</span><span>Make</span>
-                </div>
-                <div class="project-links">
-                  <a class="cta-white" href="https://github.com/hayamij/tetOS" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
-                    <span>GitHub</span>
                   </a>
                 </div>
               </div>
@@ -786,11 +785,6 @@
           <figure class="anim from-up" data-gallery="photography" data-photo="true" data-en="Through the Lens — PORTRAIT Series" data-vi="Qua khung ngắm — Bộ ảnh PORTRAIT">
             <img src="assets/img/photography/portrait-02.webp" alt="Person photographing city skyline from transit platform" loading="lazy">
             <figcaption><span class="en">PORTRAIT · City Overpass</span><span class="vi">PORTRAIT · Ga trên cao</span></figcaption>
-          </figure>
-
-          <figure class="anim from-up" data-gallery="photography" data-photo="true" data-en="Festive Lanterns — Lunar 2025 Series" data-vi="Phố đèn lồng — Bộ ảnh Tết 2025 (Lunar 2025)">
-            <img src="assets/img/photography/lunar-03.webp" alt="Portrait surrounded by colorful festive lanterns" loading="lazy">
-            <figcaption><span class="en">Lunar 2025 · Lanterns</span><span class="vi">Lunar 2025 · Phố đèn lồng</span></figcaption>
           </figure>
 
           <figure class="anim from-up" data-gallery="photography" data-photo="true" data-en="Cosplay Portrait — Japan Vietnam Festival 2024" data-vi="Chân dung cosplay — Lễ hội Việt – Nhật 2024">
